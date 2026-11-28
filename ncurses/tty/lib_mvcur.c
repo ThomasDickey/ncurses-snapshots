@@ -160,7 +160,7 @@
 #define CUR SP_TERMTYPE
 #endif
 
-MODULE_ID("$Id: lib_mvcur.c,v 1.172 2026/09/05 19:09:44 tom Exp $")
+MODULE_ID("$Id: lib_mvcur.c,v 1.173 2026/11/28 16:06:13 tom Exp $")
 
 #define WANT_CHAR(sp, y, x) NewScreen(sp)->_line[y].text[x]	/* desired state */
 
@@ -170,7 +170,7 @@ MODULE_ID("$Id: lib_mvcur.c,v 1.172 2026/09/05 19:09:44 tom Exp $")
 #define BAUDRATE(sp)	cur_term->_baudrate	/* bits per second */
 #endif
 
-#if defined(MAIN) || defined(NCURSES_TEST)
+#if defined(TEST_DRIVER)
 #include <sys/time.h>
 
 static bool profiling = FALSE;
@@ -198,7 +198,7 @@ NCURSES_SP_NAME(TestTPUTS)(NCURSES_SP_DCLx
 	(void) fputs(_nc_visbuf(string), stdout);
     return (OK);
 }
-#endif /* MAIN */
+#endif /* TEST_DRIVER */
 
 #undef NCURSES_OUTC_FUNC
 #define NCURSES_OUTC_FUNC myOutCh
@@ -824,11 +824,11 @@ onscreen_mvcur(NCURSES_SP_DCLx
     int tactic = 0, newcost, usecost = NC_INFINITY;
     int t5_cr_cost;
 
-#if defined(MAIN) || defined(NCURSES_TEST)
+#if defined(TEST_DRIVER)
     struct timeval before, after;
 
     gettimeofday(&before, NULL);
-#endif /* MAIN */
+#endif /* TEST_DRIVER */
 
 #define NullResult _nc_str_null(&result, sizeof(buffer))
 #define InitResult _nc_str_init(&result, buffer, sizeof(buffer))
@@ -839,7 +839,7 @@ onscreen_mvcur(NCURSES_SP_DCLx
 	tactic = 0;
 	usecost = SP_PARM->_cup_cost;
 
-#if defined(TRACE) || defined(NCURSES_TEST)
+#if defined(TRACE) || defined(TEST_DRIVER)
 	if (!(_nc_optimize_enable & OPTIMIZE_MVCUR))
 	    goto nonlocal;
 #endif /* TRACE */
@@ -853,14 +853,14 @@ onscreen_mvcur(NCURSES_SP_DCLx
 	 * character because A_ALTCHARSET is on).
 	 */
 	if (yold == -1 || xold == -1 || NOT_LOCAL(SP_PARM, yold, xold, ynew, xnew)) {
-#if defined(MAIN) || defined(NCURSES_TEST)
+#if defined(TEST_DRIVER)
 	    if (!profiling) {
 		(void) fputs("nonlocal\n", stderr);
 		goto nonlocal;	/* always run the optimizer if profiling */
 	    }
 #else
 	    goto nonlocal;
-#endif /* MAIN */
+#endif /* TEST_DRIVER */
 	}
     }
 #ifndef NO_OPTIMIZE
@@ -969,7 +969,7 @@ onscreen_mvcur(NCURSES_SP_DCLx
 #endif /* !NO_OPTIMIZE */
 
   nonlocal:
-#if defined(MAIN) || defined(NCURSES_TEST)
+#if defined(TEST_DRIVER)
     gettimeofday(&after, NULL);
     diff = (float) (after.tv_usec - before.tv_usec
 		    + (after.tv_sec - before.tv_sec) * 1000000);
@@ -977,7 +977,7 @@ onscreen_mvcur(NCURSES_SP_DCLx
 	(void) fprintf(stderr,
 		       "onscreen: %d microsec, %f 28.8Kbps char-equivalents\n",
 		       (int) diff, diff / 288);
-#endif /* MAIN */
+#endif /* TEST_DRIVER */
 
     if (usecost != NC_INFINITY) {
 	TR(TRACE_MOVE, ("mvcur tactic %d", tactic));
@@ -1160,11 +1160,11 @@ mvcur(int yold, int xold, int ynew, int xnew)
 #endif
 #endif /* USE_TERM_DRIVER */
 
-#if defined(TRACE) || defined(NCURSES_TEST)
+#if defined(TRACE) || defined(TEST_DRIVER)
 NCURSES_EXPORT_VAR(int) _nc_optimize_enable = OPTIMIZE_ALL;
 #endif
 
-#if defined(MAIN) || defined(NCURSES_TEST)
+#if defined(TEST_DRIVER)
 /****************************************************************************
  *
  * Movement optimizer test code
@@ -1421,6 +1421,6 @@ main(int argc GCC_UNUSED, char *argv[]GCC_UNUSED)
     return (0);
 }
 
-#endif /* MAIN */
+#endif /* TEST_DRIVER */
 
 /* lib_mvcur.c ends here */

@@ -1,4 +1,4 @@
-; $Id: mingw-ncurses.nsi,v 1.791 2026/11/21 10:26:19 tom Exp $
+; $Id: mingw-ncurses.nsi,v 1.792 2026/11/28 10:30:05 tom Exp $
 
 ; TODO add examples
 ; TODO bump ABI to 6
@@ -10,7 +10,7 @@
 !define VERSION_MAJOR "6"
 !define VERSION_MINOR "6"
 !define VERSION_YYYY  "2026"
-!define VERSION_MMDD  "1121"
+!define VERSION_MMDD  "1128"
 !define VERSION_PATCH ${VERSION_YYYY}${VERSION_MMDD}
 
 !define MY_ABI   "5"

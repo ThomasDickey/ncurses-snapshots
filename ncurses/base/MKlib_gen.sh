@@ -2,7 +2,7 @@
 #
 # MKlib_gen.sh -- generate sources from curses.h macro definitions
 #
-# ($Id: MKlib_gen.sh,v 1.83 2026/08/29 23:32:00 tom Exp $)
+# ($Id: MKlib_gen.sh,v 1.84 2026/11/28 19:05:28 tom Exp $)
 #
 ##############################################################################
 # Copyright 2018-2025,2026 Thomas E. Dickey                                  #
@@ -234,14 +234,28 @@ $0 !~ /^P_/ {
 		}
 	}
 	second = first + 1;
+	third  = second + 1;
 	returnCast = "";
-	if ( $first == "chtype" ) {
+	if ( $first == "char" && $second != "*" ) {
+		returnType = "Char";
+	} else if ( $first == "chtype" ) {
 		returnType = "Chtype";
 	} else if ( $first == "SCREEN" ) {
 		returnType = "SP";
 	} else if ( $first == "WINDOW" ) {
 		returnType = "Win";
-	} else if ( $first == "attr_t" || $second == "attrset" || $second == "standout" || $second == "standend" || $second == "wattrset" || $second == "wstandout" || $second == "wstandend" ) {
+	} else if ( ( $first == "attr_t" ) \
+		    && ( index($second, "slk_attr") > 0 ) \
+		      || index($second, "term_attrs") > 0 ) { \
+		returnType = "Attr";
+		returnCast = "(attr_t)"; # FIXME
+	} else if ( ( $first == "attr_t" ) \
+	          || $second == "attrset" \
+		  || $second == "standout" \
+		  || $second == "standend" \
+		  || $second == "wattrset" \
+		  || $second == "wstandout" \
+		  || $second == "wstandend" ) {
 		returnType = "IntAttr";
 		returnCast = "(attr_t)";
 	} else if ( $first == "bool" || $first == "NCURSES_BOOL" ) {

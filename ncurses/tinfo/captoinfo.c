@@ -98,7 +98,7 @@
 #include <ctype.h>
 #include <tic.h>
 
-MODULE_ID("$Id: captoinfo.c,v 1.113 2026/11/07 19:45:27 tom Exp $")
+MODULE_ID("$Id: captoinfo.c,v 1.115 2026/11/28 16:00:29 tom Exp $")
 
 #if 0
 #define DEBUG_THIS(p) DEBUG(9, p)
@@ -1025,7 +1025,7 @@ _nc_infotocap(const char *cap GCC_UNUSED, const char *str, int const parameteriz
     return (syntax_error ? NULL : my_string);
 }
 
-#ifdef MAIN
+#ifdef TEST_DRIVER
 
 int curr_line;
 
@@ -1034,7 +1034,7 @@ main(int argc, char *argv[])
 {
     int c, tc = FALSE;
 
-    while ((c = getopt(argc, argv, "c")) != EOF)
+    while ((c = getopt(argc, argv, "c")) != -1)
 	switch (c) {
 	case 'c':
 	    tc = TRUE;
@@ -1062,7 +1062,7 @@ main(int argc, char *argv[])
     }
     return (0);
 }
-#endif /* MAIN */
+#endif /* TEST_DRIVER */
 
 #if NO_LEAKS
 NCURSES_EXPORT(void)
