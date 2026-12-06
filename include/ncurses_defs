@@ -1,4 +1,4 @@
-# $Id: ncurses_defs,v 1.125 2026/10/31 21:28:17 tom Exp $
+# $Id: ncurses_defs,v 1.126 2026/12/06 00:35:17 tom Exp $
 ##############################################################################
 # Copyright 2018-2025,2026 Thomas E. Dickey                                  #
 # Copyright 2000-2016,2017 Free Software Foundation, Inc.                    #
@@ -274,6 +274,7 @@ USE_HARD_TABS
 USE_HASHED_DB
 USE_HASHMAP
 USE_HOME_TERMINFO
+USE_LIBTINFO
 USE_LINKS
 USE_MY_MEMMOVE
 USE_NAMED_PIPES

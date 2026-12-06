@@ -28,7 +28,7 @@
  ****************************************************************************/
 
 /*
- * $Id: sp_tinfo.c,v 1.32 2026/04/25 16:40:04 tom Exp $
+ * $Id: sp_tinfo.c,v 1.34 2026/12/06 00:34:35 tom Exp $
  *
  * TOTO: add option for non-sp-funcs interface
  */
@@ -288,6 +288,9 @@ cleanup(MYDATA * data)
 {
     set_curterm(data->term);
     del_curterm(data->term);
+#if NO_LEAKS && !USE_LIBTINFO
+    delscreen(data->sp);	/* this is actually curses, not terminfo */
+#endif
     free(data);
 }
 

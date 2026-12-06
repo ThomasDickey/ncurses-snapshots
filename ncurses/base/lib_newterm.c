@@ -49,7 +49,7 @@
 
 #include <tic.h>
 
-MODULE_ID("$Id: lib_newterm.c,v 1.112 2026/05/30 21:17:40 tom Exp $")
+MODULE_ID("$Id: lib_newterm.c,v 1.113 2026/12/05 16:35:16 David.Nichols Exp $")
 
 #if USE_TERM_DRIVER
 #define NumLabels      InfoOf(SP_PARM).numlabels
@@ -363,12 +363,20 @@ NCURSES_EXPORT(SCREEN *)
 newterm(const char *name, FILE *ofp, FILE *ifp)
 {
     SCREEN *rc;
+    SCREEN *pre;
 
     _nc_init_pthreads();
     _nc_lock_global(prescreen);
     START_TRACE();
-    rc = NCURSES_SP_NAME(newterm)(CURRENT_SCREEN_PRE, name, ofp, ifp);
+    pre = CURRENT_SCREEN_PRE;
+    rc = NCURSES_SP_NAME(newterm)(pre, name, ofp, ifp);
     _nc_forget_prescr();
+    /*
+     * If newterm failed, e.g., for an unknown terminal, the pre-screen did not
+     * become a screen.  It is forgotten above, so nothing else can free it.
+     */
+    if (rc == NULL && IsPreScreen(pre) && pre != CURRENT_SCREEN)
+	free(pre);
     _nc_unlock_global(prescreen);
 
     return rc;

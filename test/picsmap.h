@@ -30,7 +30,7 @@
 /****************************************************************************
  *  Author: Thomas E. Dickey                                                *
  ****************************************************************************/
-/* $Id: picsmap.h,v 1.5 2021/04/24 23:25:17 tom Exp $ */
+/* $Id: picsmap.h,v 1.6 2026/12/05 17:19:25 tom Exp $ */
 
 #ifndef PICSMAP_H_INCL
 #define PICSMAP_H_INCL 1
@@ -58,7 +58,7 @@ typedef struct {
 } PICS_HEAD;
 
 typedef struct {
-    const char *name;
+    char *name;
     int value;
 } RGB_NAME;
 

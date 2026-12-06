@@ -57,7 +57,7 @@
 #undef CUR
 #define CUR SP_TERMTYPE
 
-MODULE_ID("$Id: lib_set_term.c,v 1.210 2026/10/24 21:23:22 tom Exp $")
+MODULE_ID("$Id: lib_set_term.c,v 1.213 2026/12/05 19:47:33 tom Exp $")
 
 #if USE_TERM_DRIVER
 #define MaxColors      InfoOf(sp).maxcolors
@@ -168,7 +168,9 @@ delscreen(SCREEN *sp)
     T((T_CALLED("delscreen(%p)"), (void *) sp));
 
     _nc_lock_global(curses);
-    if (delink_screen(sp)) {
+    if (sp == NULL) {
+	;
+    } else if (delink_screen(sp)) {
 	WINDOWLIST *wl;
 	bool is_current = (sp == CURRENT_SCREEN);
 
@@ -260,6 +262,16 @@ delscreen(SCREEN *sp)
 	} else {
 	    set_term(CURRENT_SCREEN);
 	}
+    } else if (sp == _nc_find_prescr()) {
+	_nc_forget_prescr();
+
+	_nc_free_keytry(sp->_keytry);
+	sp->_keytry = NULL;
+
+	_nc_free_keytry(sp->_key_ok);
+	sp->_key_ok = NULL;
+
+	free(sp);
     }
     _nc_unlock_global(curses);
 
@@ -336,6 +348,9 @@ NCURSES_SP_NAME(_nc_setupscreen)(
     char *env;
     int bottom_stolen = 0;
     SCREEN *sp;
+#if NCURSES_SP_FUNCS
+    bool allocated = FALSE;
+#endif
 
     T((T_CALLED("_nc_setupscreen(%d, %d, %p, %d, %d)"),
        slines, scolumns, (void *) output, filtered, slk_format));
@@ -353,6 +368,7 @@ NCURSES_SP_NAME(_nc_setupscreen)(
 	sp = _nc_alloc_screen_sp();
 	T(("_nc_alloc_screen_sp %p", (void *) sp));
 	*spp = sp;
+	allocated = TRUE;
     }
     if (sp == NULL) {
 	ReturnScreenError();
@@ -360,11 +376,14 @@ NCURSES_SP_NAME(_nc_setupscreen)(
     if ((sp->_acs_map = typeCalloc(chtype, ACS_LEN)) == NULL
 	|| (sp->_current_attr = typeCalloc(NCURSES_CH_T, 1)) == NULL
 	|| (sp->_screen_acs_map = typeCalloc(bool, ACS_LEN)) == NULL) {
-	free(sp->_screen_acs_map);
-	free(sp->_current_attr);
-	free(sp->_acs_map);
-	free(sp);
-	*spp = NULL;
+	FreeAndNull(sp->_screen_acs_map);
+	FreeAndNull(sp->_current_attr);
+	FreeAndNull(sp->_acs_map);
+	/* a pre-screen that the caller passed in is the caller's to free */
+	if (allocated) {
+	    free(sp);
+	    *spp = NULL;
+	}
 	ReturnScreenError();
     }
 #else

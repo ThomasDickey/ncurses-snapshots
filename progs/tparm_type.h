@@ -1,5 +1,5 @@
 /****************************************************************************
- * Copyright 2020,2023 Thomas E. Dickey                                     *
+ * Copyright 2020-2023,2026 Thomas E. Dickey                                *
  * Copyright 2014 Free Software Foundation, Inc.                            *
  *                                                                          *
  * Permission is hereby granted, free of charge, to any person obtaining a  *
@@ -32,14 +32,14 @@
  ****************************************************************************/
 
 /*
- * $Id: tparm_type.h,v 1.4 2023/04/08 15:41:20 tom Exp $
+ * $Id: tparm_type.h,v 1.5 2026/12/06 01:24:52 tom Exp $
  *
  * determine expected/actual number of parameters to setup for tparm
  */
 #ifndef TPARM_TYPE_H
 #define TPARM_TYPE_H 1
 
-#define USE_LIBTINFO
+#define USE_TINFO
 #include <progs.priv.h>
 
 typedef enum {

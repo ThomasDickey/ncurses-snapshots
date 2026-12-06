@@ -31,7 +31,7 @@
  *  Author: Thomas E. Dickey                    1997-on                     *
  ****************************************************************************/
 /*
- * $Id: progs.priv.h,v 1.65 2026/03/04 21:16:25 tom Exp $
+ * $Id: progs.priv.h,v 1.66 2026/12/06 01:23:31 tom Exp $
  *
  *	progs.priv.h
  *
@@ -85,7 +85,7 @@ extern int optind;
 
 #if HAVE_NC_FREEALL
 #undef ExitProgram
-#ifdef USE_LIBTINFO
+#ifdef USE_TINFO
 #define ExitProgram(code) exit_terminfo(code)
 #else
 #define ExitProgram(code) _nc_free_tic(code)

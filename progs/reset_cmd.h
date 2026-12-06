@@ -1,5 +1,5 @@
 /****************************************************************************
- * Copyright 2020-2021,2024 Thomas E. Dickey                                *
+ * Copyright 2020-2024,2026 Thomas E. Dickey                                *
  * Copyright 2016 Free Software Foundation, Inc.                            *
  *                                                                          *
  * Permission is hereby granted, free of charge, to any person obtaining a  *
@@ -32,7 +32,7 @@
  ****************************************************************************/
 
 /*
- * $Id: reset_cmd.h,v 1.11 2024/04/08 17:29:34 tom Exp $
+ * $Id: reset_cmd.h,v 1.12 2026/12/06 01:24:52 tom Exp $
  *
  * Utility functions for resetting terminal.
  */
@@ -40,7 +40,7 @@
 #define RESET_CMD_H 1
 /* *INDENT-OFF* */
 
-#define USE_LIBTINFO
+#define USE_TINFO
 #define __INTERNAL_CAPS_VISIBLE	/* we need to see has_hardware_tabs */
 #include <progs.priv.h>
 

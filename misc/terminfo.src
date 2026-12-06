@@ -6,8 +6,8 @@
 # Report bugs and new terminal descriptions to
 #	bug-ncurses@gnu.org
 #
-#	$Revision: 1.1295 $
-#	$Date: 2026/11/28 22:21:02 $
+#	$Revision: 1.1298 $
+#	$Date: 2026/12/05 23:19:10 $
 #
 # The original header is preserved below for reference.  It is noted that there
 # is a "newer" version which differs in some cosmetic details (but actually
@@ -1082,7 +1082,7 @@ linux2.2|Linux 2.2.x console,
 # release 2.6: 2003/12 - 2004/12
 #
 # Linux 2.6.x has a fix for SI/SO to work with UTF-8 encoding added here:
-#	http://lkml.iu.edu/hypermail/linux/kernel/0602.2/0738.html
+#	https://lkml.iu.edu/hypermail/linux/kernel/0602.2/0738.html
 # Although the kernel has mappings for these, they were not in the default
 # font (tested with Debian and Fedora):
 #	'`' diamond
@@ -1155,8 +1155,8 @@ linux|Linux console,
 # Changes to the Linux console driver broke bce model as reported in
 #	https://bugzilla.novell.com/show_bug.cgi?id=418613
 # apparently from
-#	http://lkml.org/lkml/2008/4/26/305
-#	http://lkml.org/lkml/2008/10/3/66
+#	https://lkml.org/lkml/2008/4/26/305
+#	https://lkml.org/lkml/2008/10/3/66
 linux2.6.26|Linux console w/o bce,
 	bce@, use=linux2.6,
 
@@ -1408,7 +1408,7 @@ mach-gnu-color|GNU Mach console with ANSI color,
 	use=ecma+standout, use=mach-gnu,
 
 # From: Marcus Brinkmann
-# http://git.savannah.gnu.org/cgit/hurd/hurd.git/log/console/
+# https://git.savannah.gnu.org/cgit/hurd/hurd.git/log/console/
 #
 # Comments in the original are summarized here:
 #
@@ -4311,7 +4311,7 @@ absolute|Absolute Telnet emulating xterm,
 	use=xterm-basic,
 
 #### PuTTY
-# http://www.chiark.greenend.org.uk/~sgtatham/putty/
+# https://www.chiark.greenend.org.uk/~sgtatham/putty/
 #
 # PuTTY 0.83 (February 2025, tested 03 January 2026)
 #	verified that ncv#22 is no longer needed
@@ -4366,7 +4366,7 @@ absolute|Absolute Telnet emulating xterm,
 #
 # PuTTY recognizes xterm's 1049 mode for switching to/from alternate screen,
 # but implements it incorrectly as mentioned here:
-#	http://stackoverflow.com/questions/24613237/terminal-retains-bg-color-after-closing-vim-using-color-scheme-and-putty-256co/37869114#37869114
+#	https://stackoverflow.com/questions/24613237/terminal-retains-bg-color-after-closing-vim-using-color-scheme-and-putty-256co/37869114#37869114
 putty|PuTTY terminal emulator,
 	am, bce, bw, ccc, mir, msgr, xenl, xon, XT,
 	it#8, ncv@, U8#1,
@@ -6301,7 +6301,7 @@ xterm-pcolor|xterm with color used for highlights and status line,
 	smso=\E[7;31m, smul=\E[4;42m, use=xterm+sl, use=xterm-r6,
 
 # This was mentioned
-#	http://unix.stackexchange.com/questions/119/colors-in-man-pages
+#	https://unix.stackexchange.com/questions/119/colors-in-man-pages
 # pointing to
 #	http://nion.modprobe.de/blog/archives/569-colored-manpages.html
 #	(blog posting by Nico Golde, June 24 2007)
@@ -7359,8 +7359,8 @@ hpterm-color|HP X11 terminal emulator with color,
 	initp=\E&v%p2%da%p3%db%p4%dc%p5%dx%p6%dy%p7%dz%p1%dI,
 	op=\E&v0S, scp=\E&v%p1%dS, use=hpterm,
 
-# http://bitsavers.trailing-edge.com/pdf/hp/9000_hpux/1986/97089-90081_198611_Facilities_for_Series_200_300_and_500.pdf
-# http://bitsavers.trailing-edge.com/pdf/hp/9000_hpux/1987/97089-90081_198709_Facilities_for_Series_200_300_and_500_HP-UX_Concepts_and_Tutorials.pdf
+# https://bitsavers.trailing-edge.com/pdf/hp/9000_hpux/1986/97089-90081_198611_Facilities_for_Series_200_300_and_500.pdf
+# https://bitsavers.trailing-edge.com/pdf/hp/9000_hpux/1987/97089-90081_198709_Facilities_for_Series_200_300_and_500_HP-UX_Concepts_and_Tutorials.pdf
 #
 # This article does not cover the HP 46020A keyboard that is used by the Model
 # 217 and 237 computers.  For information on this keyboard read the article,
@@ -7368,7 +7368,7 @@ hpterm-color|HP X11 terminal emulator with color,
 # and Tutorials, Vol.  7.
 #
 # Possibly:
-# http://bitsavers.trailing-edge.com/pdf/hp/9000_hpux/1986/97089-90042_198608_HP-UX_Concepts_and_Tutorials.pdf
+# https://bitsavers.trailing-edge.com/pdf/hp/9000_hpux/1986/97089-90042_198608_HP-UX_Concepts_and_Tutorials.pdf
 #
 # HP300_Series_ITE.pdf
 #
@@ -7691,7 +7691,7 @@ st-0.7|simpleterm 0.7,
 # implements alt-modifier, but not alt-shift for special keys
 #
 # Reviewed st 0.6:
-#	http://git.suckless.org/st/log/st.info
+#	https://git.suckless.org/st/log/st.info
 # Tmux unofficial extensions, see TERMINFO EXTENSIONS in tmux(1)
 # still has no function keys past kf36 (no combinations of modifiers)
 # no application keypad mode, e.g, kent.
@@ -8077,7 +8077,7 @@ rio-direct|rio with direct-colors,
 #
 # Regarding the name "kitty", that is a pun, reflected in the description.
 # But see
-#	http://www.9bis.net/kitty/
+#	https://www.9bis.net/kitty/
 #	https://github.com/kovidgoyal/kitty/issues/9
 #	https://github.com/kovidgoyal/kitty/issues/1025
 # and
@@ -8985,7 +8985,7 @@ eterm-color|Emacs term.el terminal emulator term-protocol-version 0.96,
 # shell.el can "do" color, though not nearly as well.
 #
 # seen here:
-# http://unix.stackexchange.com/questions/237943/changing-colors-used-by-ls-does-not-work-in-emacs-shell-mode
+# https://unix.stackexchange.com/questions/237943/changing-colors-used-by-ls-does-not-work-in-emacs-shell-mode
 #
 # and
 # https://lists.gnu.org/archive/html/bug-gnu-emacs/2012-08/msg00481.html
@@ -9454,7 +9454,7 @@ mosh-256color|mosh using 256-colors,
 #### Dvtm
 
 # dvtwm 0.15
-# http://www.brain-dump.org/projects/dvtm/
+# https://www.brain-dump.org/projects/dvtm/
 #
 # + This uses ncurses to manage the display, including support for italics and
 #   default-colors.
@@ -13596,7 +13596,7 @@ wy99-ansi|Wyse WY-99GT in ANSI mode (int'l PC keyboard),
 	use=ansi+rca2, use=ansi+sgrbold, use=vt100+apparrows,
 	use=vt100+pf1-pf4, use=vt220+ufkeys, use=wyse+cvis,
 
-# http://www.bitsavers.org/pdf/wyse/WY-99/880411-02A_WY-99GT_User_Manual_198703.pdf
+# https://www.bitsavers.org/pdf/wyse/WY-99/880411-02A_WY-99GT_User_Manual_198703.pdf
 # "CSI 34 h" is WYULCURM, "Block cursor on" vs "Underline cursor on"
 wyse+cvis|Wyse cursor-mode,
 	cnorm=\E[34h\E[?25h, use=att610+cvis0,
@@ -15935,7 +15935,7 @@ ampex210|a210|Ampex a210,
 # as well as VT131, VT100/VT102, VT52 and WY-75 emulations.
 #
 # Reference:
-# http://bitsavers.informatik.uni-stuttgart.de/pdf/ampex/terminal/Ampex_230_plus
+# https://bitsavers.informatik.uni-stuttgart.de/pdf/ampex/terminal/Ampex_230_plus
 #	3515021-01_Ampex_230_219_Service_Manual_198506.pdf
 ampex219|ampex-219|amp219|Ampex with automargins,
 	hs, xenl, xon,
@@ -22098,7 +22098,7 @@ m2-nam|minitel|minitel-2|minitel-2-nam|France Telecom Minitel 2 mode te'le'infor
 	use=ansi+csr, use=ansi+cup, use=ansi+erase, use=ansi+idl,
 	use=ansi+local,
 
-# From: Alexandre Montaron <canal@mygale.org>, 18 Jun 1998, updated 19 Sep 2016
+# From: Alexandre Montaron, 18 Jun 1998, updated 19 Sep 2016
 #
 # refer:
 # https://www.minitel-alcatel.fr/documents/M1_1983-1984/STUM%20M1.pdf
@@ -22228,6 +22228,41 @@ minitel1b-nb|minitel 1b (40cols) noir & blanc sans couleurs avec bold et dim ...
 	u8=\001%[ABCPpqrstuvwxyz{|}~\177]\004\r, .invis=\E@,
 	.u8=\001Cu|\004r, use=minitel1b,
 
+minitel1-l12|minitel 1 en 12 lignes (double-hauteur),
+	bw@,
+	lines#12, .widcs#2,
+	OTnl=\n\n, clear=\014\n\EM, cud1=\n\n,
+	cup=\037%p1%{2}%*%'B'%+%c%p2%'A'%+%c\EM, cuu1=^K^K,
+	hd=\n, home=\036\n\EM, hu=^K, ind=\n\n, nel=\r\n\n,
+	ri=^K^K^K\n, rs2=\014\n\EM, rsubm=\EM, rsupm=\n\EM,
+	rwidm=\EM, ssubm=\EL, ssupm=^K\EL, swidm=\EO,
+	u6=\037%c%'B'%-%{2}%/%c%'A'%-, .el=^X, C0@, E0@, G0@, S0@,
+	XC=B\031%\,\241!\,\242"\,\243#\,\244$\,\245%\,\246&\,\247'\,
+	   \250(\,\253+\,\257P\,\2600\,\2611\,\2622\,\2633\,\2655\,
+	   \2677\,\272k\,\273;\,\274<\,\275=\,\276>\,\277?\,\300AA\,
+	   \301BA\,\302CA\,\303DA\,\304HA\,\305JA\,\306a\,\307KC\,
+	   \310AE\,\311BE\,\312CE\,\313HE\,\314AI\,\315BI\,\316CI\,
+	   \317HI\,\320b\,\321DN\,\322AO\,\323BO\,\324CO\,\325DO\,
+	   \326HO\,\3274\,\330i\,\331AU\,\332BU\,\333CU\,\334HU\,
+	   \335BY\,\336l\,\337{\,\340Aa\,\341Ba\,\342Ca\,\343Da\,
+	   \344Ha\,\345Ja\,\346q\,\347Kc\,\350Ae\,\351Be\,\352Ce\,
+	   \353He\,\354Ai\,\355Bi\,\356Ci\,\357Hi\,\360r\,\361Dn\,
+	   \362Ao\,\363Bo\,\364Co\,\365Do\,\366Ho\,\3678\,\370y\,
+	   \371Au\,\372Bu\,\373Cu\,\374Hu\,\375By\,\376|\,\377Hy\,
+	   \252c\,\,0%\,`\016\013`\010\n'\017\EM\,a\016^K9\010\nf
+	   \017\EM\,h\016\013"\010\n!\017\EM\,j\016^K5\010\n!\017
+	   \EM\,k\016\013\s\010\n5\017\EM\,l\016\013\s\010\n7\017
+	   \EM\,m\016^K5\010\n#\017\EM\,n\016^K5\010\n7\017\EM\,q
+	   \016\013\s\010\n#\017\EM\,t\016^K5\010\n7\017\EM\,u\016^K
+	   5\010\n5\017\EM\,v\016^K5\010\n#\017\EM\,w\016\013\s\010
+	   \n7\017\EM\,x\016^K5\010\n5\017\EM\,|\016\013p\010\n"
+	   \017\EM\,~\016\013\s\010\n!\017\EM\,o\EL\013~\010\n\s\EM
+	   \,p\EL\013`\010\n\s\EM\,r\EL\013\s\010\n`\EM\,y\EL\013<
+	   \010\n=\EM\,z\EL\013>\010\n=\EM\,{\EL\013_\010\n"\EM\,}
+	   \031#\,f^Y0\,g^Y1\,\\\,\031\\\,\,+\031.\,.\031/\,0\177\,-
+	   \^,
+	use=minitel1,
+
 # Note:
 #
 # Faire, Fnct T puis "/" (TS+"?") pour activer les touches en 40cols :
@@ -22332,6 +22367,14 @@ screen.minitel1b-nb|Screen specific for minitel1b-nb,
 	colors@, ncv@, pairs@,
 	bold=\E[1m, op@, setab@, setaf@, setb@, setf@,
 	use=screen.minitel1b,
+
+# Tested OK at home with Emacs/xemacs and screen(1).
+# Sample picture: http://edta.besaba.com/galerie/G_Frame.htm?album=@videotex&photo=5
+
+screen.minitel1-l12|Screen specific for minitel1-l12,
+	acsc=++\,\,--..00``aaffgghhjjkkllmmnnooppqqrrssttuuvvwwxxyyz
+	     z{{||}}~~,
+	use=screen.minitel1,
 
 # From: Alexandre Montaron, 29 Sep 2016
 
@@ -22524,7 +22567,7 @@ viewdata-o|optimized version of Viewdata Prestel/Viewdata terminals,
 	    %{1}%&%t\010%;%?%p1%{23}%=%t\013%;%;,
 	.ll=^^^K, use=viewdata,
 
-# Samples with TERM=viewdata and TERM=viewdata-rv: http://canal.chez.com/blog/
+# Samples with TERM=viewdata and TERM=viewdata-rv: http://amontaron.free.fr/blog/
 
 viewdata-rv|Prestel/Viewdata terminals with reverse capabilitie (as green),
 	xmc#1,
@@ -24241,10 +24284,10 @@ ti700|ti733|ti735|ti745|ti800|Texas Instruments Silent 700/733/735/745 or OMNI 8
 # Terminal entries for the Texas Instruments 703/707
 # hardcopy terminals.
 #
-# http://www.bitsavers.org/pdf/ti/terminal/silent_700/
+# https://www.bitsavers.org/pdf/ti/terminal/silent_700/
 # Refer to:
 #	Model 707 Data Terminal User's Manual
-#	http://www.bitsavers.org/pdf/ti/terminal/silent_700/2310451-0001_Silent_700_Model_707_Users_Manual_Nov1983.pdf
+#	https://www.bitsavers.org/pdf/ti/terminal/silent_700/2310451-0001_Silent_700_Model_707_Users_Manual_Nov1983.pdf
 #
 # pages 2-7 and 2-8 say that the model 707 prints 10.2 characters per inch
 # (cpi) (80 characters per line) by default, and can be switched to/from 17.0
@@ -25024,7 +25067,7 @@ cops10|cops|cops-10|cops 10,
 	ind=\n, kbs=^H, kcub1=^H, kcud1=\n, kcuf1=^L, kcuu1=^K,
 	khome=^Y,
 
-# http://www.bitsavers.org/pdf/datapro/alphanumeric_terminals/Datapro_C25_Datagraphix.pdf
+# https://www.bitsavers.org/pdf/datapro/alphanumeric_terminals/Datapro_C25_Datagraphix.pdf
 #
 # DatagraphiX, Inc.
 # (a subsidiary of General Dynamics),
@@ -27645,7 +27688,7 @@ v3220|LANPAR Vision II model 3220/3221/3222,
 #	* use TS extension to describe xterm's title-escapes -TD
 #	* modify terminator and nsterm-s to use xterm+sl-twm building block -TD
 #	* update hurd.ti, add xenl to reflect 2011-03-06 change in
-#	  http://git.savannah.gnu.org/cgit/hurd/hurd.git/log/console/display.c
+#	  https://git.savannah.gnu.org/cgit/hurd/hurd.git/log/console/display.c
 #	  (Debian #727119).
 #	* simplify pfkey expression in ansi.sys -TD
 #
@@ -28638,5 +28681,8 @@ v3220|LANPAR Vision II model 3220/3221/3222,
 #
 # 2026-11-28
 #	+ add linux7.1 and linux7.x (adapted from patch by Alexey Gladkov) -TD
+#
+# 2026-12-05
+#	+ add minitel1-l12 entries (patch by Alexandre Montaron).
 #
 ######## SHANTIH!  SHANTIH!  SHANTIH!

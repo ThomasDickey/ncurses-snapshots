@@ -35,11 +35,11 @@
  * tabs.c --  set terminal hard-tabstops
  */
 
-#define USE_LIBTINFO
+#define USE_TINFO
 #include <progs.priv.h>
 #include <tty_settings.h>
 
-MODULE_ID("$Id: tabs.c,v 1.57 2026/04/25 10:39:00 tom Exp $")
+MODULE_ID("$Id: tabs.c,v 1.58 2026/12/06 01:23:31 tom Exp $")
 
 static GCC_NORETURN void usage(void);
 

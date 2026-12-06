@@ -30,7 +30,7 @@
 /****************************************************************************
  *  Author: Thomas E. Dickey                    1996-on                     *
  ****************************************************************************/
-/* $Id: test.priv.h,v 1.233 2026/10/31 21:26:42 tom Exp $ */
+/* $Id: test.priv.h,v 1.234 2026/12/06 00:34:15 tom Exp $ */
 
 #ifndef __TEST_PRIV_H
 #define __TEST_PRIV_H 1
@@ -631,6 +631,10 @@ extern int optind;
 #define USE_LIBFORM 1
 #else
 #define USE_LIBFORM 0
+#endif
+
+#ifndef USE_LIBTINFO
+#define USE_LIBTINFO 0
 #endif
 
 /* workaround, to build against NetBSD's variant of the form library */

@@ -1,5 +1,5 @@
 /****************************************************************************
- * Copyright 2020-2021,2024 Thomas E. Dickey                                *
+ * Copyright 2020-2024,2026 Thomas E. Dickey                                *
  * Copyright 1998-2016,2017 Free Software Foundation, Inc.                  *
  *                                                                          *
  * Permission is hereby granted, free of charge, to any person obtaining a  *
@@ -37,11 +37,11 @@
  * clear.c --  clears the terminal's screen
  */
 
-#define USE_LIBTINFO
+#define USE_TINFO
 #include <clear_cmd.h>
 #include <tty_settings.h>
 
-MODULE_ID("$Id: clear.c,v 1.25 2024/10/19 22:00:53 tom Exp $")
+MODULE_ID("$Id: clear.c,v 1.26 2026/12/06 01:24:52 tom Exp $")
 
 const char *_nc_progname = "clear";
 

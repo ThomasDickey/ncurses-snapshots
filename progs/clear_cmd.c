@@ -1,5 +1,5 @@
 /****************************************************************************
- * Copyright 2018,2020,2025 Thomas E. Dickey                                *
+ * Copyright 2018-2025-2026 Thomas E. Dickey                                *
  * Copyright 2016,2017 Free Software Foundation, Inc.                       *
  *                                                                          *
  * Permission is hereby granted, free of charge, to any person obtaining a  *
@@ -35,10 +35,10 @@
  * clear.c --  clears the terminal's screen
  */
 
-#define USE_LIBTINFO
+#define USE_TINFO
 #include <clear_cmd.h>
 
-MODULE_ID("$Id: clear_cmd.c,v 1.8 2025/12/06 21:00:26 tom Exp $")
+MODULE_ID("$Id: clear_cmd.c,v 1.9 2026/12/06 01:24:52 tom Exp $")
 
 #ifdef TERMIOS
 static int

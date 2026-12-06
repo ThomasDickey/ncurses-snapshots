@@ -27,7 +27,7 @@
  * authorization.                                                           *
  ****************************************************************************/
 /*
- * $Id: picsmap.c,v 1.157 2026/06/06 09:59:40 tom Exp $
+ * $Id: picsmap.c,v 1.159 2026/12/05 17:43:08 tom Exp $
  *
  * Author: Thomas E. Dickey
  *
@@ -963,7 +963,7 @@ parse_rgb(char **data)
 	b = strtoul(s, &t, 10);
 	s = skip_s(t);
 
-	result[item].name = s;
+	result[item].name = strdup(s);
 	t = s + strlen(s);
 	while (t-- != s && isspace(UChar(*t))) {
 	    *t = '\0';
@@ -974,7 +974,7 @@ parse_rgb(char **data)
 	++item;
     }
 
-    result[item].name = "none";
+    result[item].name = strdup("none");
     result[item].value = -1;
 
     return result;
@@ -1008,6 +1008,18 @@ lookup_rgb(const char *name)
 	}
     }
     return result;
+}
+
+static void
+dispose_rgb(RGB_NAME * table)
+{
+    if (table != NULL) {
+	int n;
+	for (n = 0; table[n].name != NULL; ++n) {
+	    free(table[n].name);
+	}
+	free(table);
+    }
 }
 
 static PICS_HEAD *
@@ -1829,7 +1841,7 @@ main(int argc, char *argv[])
 	    }
 	}
 	free_data(rgb_data);
-	free(rgb_table);
+	dispose_rgb(rgb_table);
 	free(all_colors);
     } else {
 	usage(FALSE);

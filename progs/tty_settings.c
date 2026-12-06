@@ -1,5 +1,5 @@
 /****************************************************************************
- * Copyright 2020,2021 Thomas E. Dickey                                     *
+ * Copyright 2020-2021,2026 Thomas E. Dickey                                *
  * Copyright 2016,2017 Free Software Foundation, Inc.                       *
  *                                                                          *
  * Permission is hereby granted, free of charge, to any person obtaining a  *
@@ -31,12 +31,12 @@
  *  Author: Thomas E. Dickey                                                *
  ****************************************************************************/
 
-#define USE_LIBTINFO
+#define USE_TINFO
 #include <tty_settings.h>
 
 #include <fcntl.h>
 
-MODULE_ID("$Id: tty_settings.c,v 1.7 2021/10/08 23:53:32 tom Exp $")
+MODULE_ID("$Id: tty_settings.c,v 1.8 2026/12/06 01:24:52 tom Exp $")
 
 static int my_fd;
 static TTY original_settings;

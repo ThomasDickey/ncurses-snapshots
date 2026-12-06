@@ -52,7 +52,7 @@
 #include <termcap.h>		/* ospeed */
 #include <tic.h>
 
-MODULE_ID("$Id: lib_tputs.c,v 1.117 2026/05/30 22:10:47 tom Exp $")
+MODULE_ID("$Id: lib_tputs.c,v 1.118 2026/12/05 19:50:11 tom Exp $")
 
 NCURSES_EXPORT_VAR(char) PC = 0;              /* used by termcap library */
 NCURSES_EXPORT_VAR(NCURSES_OSPEED) ospeed = 0;        /* used by termcap library */
@@ -87,6 +87,8 @@ static NCURSES_SP_OUTC static_outch = NCURSES_SP_NAME(_nc_outch);
 NCURSES_EXPORT(int)
 NCURSES_SP_NAME(delay_output)(NCURSES_SP_DCLx int ms)
 {
+    NCURSES_SP_OUTC my_outch;
+
     T((T_CALLED("delay_output(%p,%d)"), (void *) SP_PARM, ms));
 
     if (ms > MAX_DELAY_MSECS)
@@ -98,8 +100,7 @@ NCURSES_SP_NAME(delay_output)(NCURSES_SP_DCLx int ms)
     if (no_pad_char) {
 	NCURSES_SP_NAME(_nc_flush)(NCURSES_SP_ARG);
 	napms(ms);
-    } else {
-	NCURSES_SP_OUTC my_outch = GetOutCh();
+    } else if ((my_outch = GetOutCh()) != NULL) {
 	register int nullcount;
 
 	nullcount = (ms * _nc_baudrate(ospeed)) / (BAUDBYTE * 1000);
