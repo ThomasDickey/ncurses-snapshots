@@ -28,7 +28,7 @@
  ****************************************************************************/
 
 /*
- * $Id: sp_tinfo.c,v 1.34 2026/12/06 00:34:35 tom Exp $
+ * $Id: sp_tinfo.c,v 1.36 2026/12/13 01:40:04 tom Exp $
  *
  * TOTO: add option for non-sp-funcs interface
  */
@@ -49,6 +49,7 @@ typedef struct {
     int (*outc) (SCREEN *, int);
 } MYDATA;
 
+static SCREEN *first_sp = NULL;
 static bool opt_n = FALSE;	/* true to suppress new_prescr */
 static bool opt_t = FALSE;	/* true to use termcap */
 
@@ -84,7 +85,13 @@ initialize(const char *name, FILE *output)
     result->fp = output;
     result->name = name;
     result->outc = (fileno(output) == 1) ? my_outc : my_errc;
-    result->sp = opt_n ? NULL : new_prescr();
+    if (opt_n) {
+	result->sp = NULL;
+    } else {
+	if (first_sp == NULL)
+	    first_sp = new_prescr();
+	result->sp = first_sp;
+    }
 
     if (opt_t) {
 	char *temp = strdup(name);
@@ -288,9 +295,6 @@ cleanup(MYDATA * data)
 {
     set_curterm(data->term);
     del_curterm(data->term);
-#if NO_LEAKS && !USE_LIBTINFO
-    delscreen(data->sp);	/* this is actually curses, not terminfo */
-#endif
     free(data);
 }
 
@@ -354,6 +358,10 @@ main(int argc, char *argv[])
     } else {
 	cleanup(my_out);
     }
+#if NO_LEAKS && !USE_LIBTINFO
+    if (first_sp != NULL)
+	delscreen(first_sp);	/* this is actually curses, not terminfo */
+#endif
 
     ExitProgram(EXIT_SUCCESS);
 }

@@ -41,7 +41,7 @@
 
 #define CUR TerminalType(my_term).
 
-MODULE_ID("$Id: win32_driver.c,v 1.26 2026/10/24 20:38:37 Daniel.Aliev Exp $")
+MODULE_ID("$Id: win32_driver.c,v 1.27 2026/12/13 02:15:07 tom Exp $")
 
 #define WINMAGIC NCDRV_MAGIC(NCDRV_WINCONSOLE)
 #define EXP_OPTIMIZE 0
@@ -639,7 +639,7 @@ wcon_dobeepflash(TERMINAL_CONTROL_BLOCK * TCB,
 
 static int
 wcon_print(TERMINAL_CONTROL_BLOCK * TCB,
-	   char *data GCC_UNUSED,
+	   const char *data GCC_UNUSED,
 	   int len GCC_UNUSED)
 {
     SCREEN *sp;

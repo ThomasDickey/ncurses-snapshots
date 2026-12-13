@@ -27,8 +27,8 @@
 .\" authorization.                                                           *
 .\"***************************************************************************
 .\"
-.\" $Id: curs_sp_funcs.3x,v 1.60 2026/09/19 21:09:10 tom Exp $
-.TH curs_sp_funcs 3X 2026-09-19 "ncurses @NCURSES_MAJOR@.@NCURSES_MINOR@" "Library calls"
+.\" $Id: curs_sp_funcs.3x,v 1.62 2026/12/12 22:30:51 tom Exp $
+.TH curs_sp_funcs 3X 2026-12-12 "ncurses @NCURSES_MAJOR@.@NCURSES_MINOR@" "Library calls"
 .ie \n(.g \{\
 .ds `` \(lq
 .ds '' \(rq
@@ -103,7 +103,7 @@
 .PP
 \fBint killwchar_sp(SCREEN * \fIsp\fP, wchar_t *\fIwc\fP);
 \fBchar * longname_sp(SCREEN * \fIsp\fP);
-\fBint mcprint_sp(SCREEN * \fIsp\fP, char *\fIdata\fP, int \fIlen\fP);
+\fBint mcprint_sp(SCREEN * \fIsp\fP, const char *\fIdata\fP, int \fIlen\fP);
 \fBint meta_sp(SCREEN * \fIsp\fP, bool \fIflag\fP);
 \fBint mouseinterval_sp(SCREEN * \fIsp\fP, int \fIerval\fP);
 \fBmmask_t mousemask_sp(SCREEN * \fIsp\fP, mmask_t \fInewmask\fP, mmask_t *\fIoldmask\fP);

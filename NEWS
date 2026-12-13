@@ -26,7 +26,7 @@
 -- sale, use or other dealings in this Software without prior written        --
 -- authorization.                                                            --
 -------------------------------------------------------------------------------
--- $Id: NEWS,v 1.4588 2026/12/05 23:23:11 tom Exp $
+-- $Id: NEWS,v 1.4591 2026/12/13 01:35:12 tom Exp $
 -------------------------------------------------------------------------------
 
 This is a log of changes that ncurses has gone through since Zeyd started
@@ -45,6 +45,18 @@ See the AUTHORS file for the corresponding full names.
 
 Changes through 1.9.9e did not credit all contributions;
 it is not possible to add this information.
+
+20261212
+	+ revise content/formatting/style of man pages (patches by Branden
+	  Robinson)
+	+ improve check for failure in check_1_infotocap (report by "vineash").
+	+ correct a fix for a cppcheck warning in lib_get_wch.c (report by
+	  "pikammmmm", cf: 20160528)
+	+ use const for mcprint() parameter.
+	+ revise fix for formatting box1 capability by infocmp in AIX subset
+	  (cf: 20121229).
+	+ improve memory leak for in test/sp_tinfo.c
+	+ improve a few rv/xr/u8 strings for tack -TD
 
 20261205
 	+ add minitel1-l12 entries (patch by Alexandre Montaron).

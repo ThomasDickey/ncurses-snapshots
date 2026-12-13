@@ -28,8 +28,8 @@
 .\" authorization.                                                           *
 .\"***************************************************************************
 .\"
-.\" $Id: curs_mouse.3x,v 1.137 2026/10/10 22:19:32 tom Exp $
-.TH curs_mouse 3X 2026-10-10 "ncurses @NCURSES_MAJOR@.@NCURSES_MINOR@" "Library calls"
+.\" $Id: curs_mouse.3x,v 1.139 2026/12/13 01:18:28 tom Exp $
+.TH curs_mouse 3X 2026-12-12 "ncurses @NCURSES_MAJOR@.@NCURSES_MINOR@" "Library calls"
 .ie \n(.g \{\
 .ds `` \(lq
 .ds '' \(rq
@@ -99,9 +99,9 @@ provides an interface to the mouse or other pointing device.
 An application can register its interest in such events;
 the library then exposes the availability of a mouse event via an
 .IR "input character reading function" ":"
-this is \fB\%wgetch\fP(3X) in the non-wide character
+this is \fB\%wgetch\fP(3X) in the non-wide-character
 .I curses
-API and \fB\%wget_wch\fP(3X) in the wide character API.
+API and \fB\%wget_wch\fP(3X) in the wide-character API.
 A queue distinct from that used for keyboard events
 accumulates the details of mouse events.
 The input character reading function

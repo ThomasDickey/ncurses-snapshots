@@ -27,8 +27,8 @@
 .\" authorization.                                                           *
 .\"***************************************************************************
 .\"
-.\" $Id: curs_color.3x,v 1.188 2026/09/19 20:59:23 tom Exp $
-.TH curs_color 3X 2026-09-19 "ncurses @NCURSES_MAJOR@.@NCURSES_MINOR@" "Library calls"
+.\" $Id: curs_color.3x,v 1.194 2026/12/13 01:18:28 tom Exp $
+.TH curs_color 3X 2026-12-12 "ncurses @NCURSES_MAJOR@.@NCURSES_MINOR@" "Library calls"
 .ie \n(.g \{\
 .ds `` \(lq
 .ds '' \(rq
@@ -304,7 +304,7 @@ selects color pair
 .B \%start_color
 sets up the color palette
 for the eight colors named by the X/Open Curses standard
-(see section \*(``CONSTANTS\*('' above)
+(see section \*(``MACROS\*('' below)
 applying weights appropriate to the color space.
 .I curses
 does not attempt to initialize the color palette
@@ -519,6 +519,7 @@ is a bit mask that,
 when bitwise \*(``and\*(''-ed with a
 .IR \%chtype ","
 extracts its color pair identifier.
+.PP
 X/Open Curses mandates the provision of two function-like macros.
 They have no application in the wide-character API of
 .IR curses "."
@@ -530,7 +531,7 @@ with its encoded value appropriate for use in a
 .IR chtype "."
 Such values have a limited,
 implementation-dependent range.
-Non-wide API functions such as \fB\%attrset\fP(3X)
+Non-wide-character API functions such as \fB\%attrset\fP(3X)
 cannot handle larger color pair identifiers than this.
 A portable application checks that
 .IR n 's
@@ -538,7 +539,7 @@ value is less than
 .I COLOR_PAIRS
 before employing this macro on it.
 If you need to transform a larger color pair identifier,
-you must use the wide API and call,
+you must use the wide-character API and call,
 for example,
 \fB\%attr_set\fP(3X),
 which passes the color pair identifier
@@ -687,7 +688,7 @@ see \fB\%bkgd\fP(3X)
 .PP
 Windows created by \fB\%ripoffline\fP(3X)
 do not inherit color pair configuration applied to
-.IR stdscr ";"
+.BR stdscr ";"
 they must be configured independently.
 .PP
 In
@@ -785,7 +786,8 @@ necessary for the \*(``direct\*('' color model
 at 8 bits per color channel
 would add 6 bytes to every character cell,
 extending the full-screen refresh time to 14 seconds.
-Even a pair of 8-bit color values would triple the refresh time.
+Restricting a pair of color values to eight bits each
+would still triple the refresh time.
 .PP
 Moreover,
 the vast majority of
@@ -853,7 +855,7 @@ and
 .PP
 .I \%ncurses
 does not refresh the screen if
-.B \%init_pair
+.I \%init_pair
 is used to no effect on an existing color pair.
 .PP
 X/Open Curses does not specify a limit for the number of color indices

@@ -1,4 +1,4 @@
-/* $Id: curses.tail,v 1.32 2026/09/26 19:18:56 tom Exp $ */
+/* $Id: curses.tail,v 1.33 2026/12/12 22:31:23 tom Exp $ */
 /*
  * vile:cmode:
  * This file is part of ncurses, designed to be appended after curses.h.in
@@ -177,12 +177,12 @@ extern NCURSES_EXPORT(bool)    mouse_trafo (int*, int*, bool);              /* g
 
 /* other non-XSI functions */
 
-extern NCURSES_EXPORT(int) mcprint (char *, int);	/* direct data to printer */
+extern NCURSES_EXPORT(int) mcprint (const char *, int);	/* direct data to printer */
 extern NCURSES_EXPORT(int) has_key (int);		/* do we have given key? */
 
 #if NCURSES_SP_FUNCS
 extern NCURSES_EXPORT(int) NCURSES_SP_NAME(has_key) (SCREEN*, int);    /* do we have given key? */
-extern NCURSES_EXPORT(int) NCURSES_SP_NAME(mcprint) (SCREEN*, char *, int);	/* direct data to printer */
+extern NCURSES_EXPORT(int) NCURSES_SP_NAME(mcprint) (SCREEN*, const char *, int);	/* direct data to printer */
 #endif
 
 /* Debugging : use with libncurses_g.a */

@@ -34,7 +34,7 @@
 
 #include <curses.priv.h>
 
-MODULE_ID("$Id: lib_driver.c,v 1.13 2026/09/05 19:08:42 tom Exp $")
+MODULE_ID("$Id: lib_driver.c,v 1.14 2026/12/13 02:12:50 tom Exp $")
 
 NCURSES_EXPORT(int)
 NCURSES_SP_NAME(has_key)(SCREEN *sp, int keycode)
@@ -50,7 +50,7 @@ has_key(int keycode)
 }
 
 NCURSES_EXPORT(int)
-NCURSES_SP_NAME(_nc_mcprint)(SCREEN *sp, char *data, int len)
+NCURSES_SP_NAME(_nc_mcprint)(SCREEN *sp, const char *data, int len)
 {
     int code = ERR;
 
@@ -60,7 +60,7 @@ NCURSES_SP_NAME(_nc_mcprint)(SCREEN *sp, char *data, int len)
 }
 
 NCURSES_EXPORT(int)
-mcprint(char *data, int len)
+mcprint(const char *data, int len)
 {
     return NCURSES_SP_NAME(_nc_mcprint)(CURRENT_SCREEN, data, len);
 }

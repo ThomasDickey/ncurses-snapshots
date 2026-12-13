@@ -77,7 +77,7 @@
        adapting  the  transmission  of  operations  to  latencies  that may be
        observed in the terminal when carrying them out.
 
-       This document describes <EM>ncurses</EM> version 6.6 (patch 20261010).
+       This document describes <EM>ncurses</EM> version 6.6 (patch 20261212).
 
 
 </PRE><H3><a name="h3-terminfo-Entry-Syntax"><EM>terminfo</EM> Entry Syntax</a></H3><PRE>
@@ -1792,26 +1792,37 @@
        giving <STRONG>eo</STRONG>.
 
 
+</PRE><H3><a name="h3-Meta-Mode-and-Meta-Key">Meta Mode and Meta Key</a></H3><PRE>
+       If  the  terminal  keyboard  has  a  "meta key" that acts as a modifier
+       setting the high bit  of  any  byte  transmitted  by  a  graphical  key
+       depressed simultaneously, specify the Boolean capability <STRONG>has_meta</STRONG> (<STRONG>km</STRONG>).
+       A  terminal type that accepts character sequences to enable and disable
+       the meta key as a modifier is said to possess <EM>meta</EM> <EM>mode.</EM>   Specify  the
+       character  sequences  that  configure  meta  mode  as <STRONG>meta_on</STRONG> (<STRONG>smm</STRONG>) and
+       <STRONG>meta_off</STRONG> (<STRONG>rmm</STRONG>).
+
+
 </PRE><H3><a name="h3-Keypad-and-Function-Keys">Keypad and Function Keys</a></H3><PRE>
-       If  the terminal type has a keypad that transmits key codes to the host
-       when its  keys  are  pressed,  its  description  should  define  string
-       capabilities  that  characterize  these <EM>function</EM> <EM>keys.</EM>  If a terminal's
+       If the terminal type has a keypad that transmits key codes to the  host
+       when  its  keys  are  pressed,  its  description  should  define string
+       capabilities that characterize these <EM>function</EM> <EM>keys.</EM>   If  a  terminal's
        keypad works only in local mode, as with the HP 2621's unshifted keypad
-       keys, these are not function keys as  <EM>terminfo</EM>  defines  them;  If  the
-       keypad  can  be  configured by the host to transmit or not, specify the
-       corresponding sequences as <STRONG>keypad_xmit</STRONG> (<STRONG>smkx</STRONG>) and <STRONG>keypad_local</STRONG>  (<STRONG>rmkx</STRONG>),
-       respectively.   Otherwise,  <EM>terminfo</EM>  assumes that function keys always
-       transmit.
+       keys,  these  are  not  function keys as <EM>terminfo</EM> defines them.  If the
+       keypad can be configured by the host to transmit or  not,  specify  the
+       corresponding  sequences as <STRONG>keypad_xmit</STRONG> (<STRONG>smkx</STRONG>) and <STRONG>keypad_local</STRONG> (<STRONG>rmkx</STRONG>),
+       respectively.  Otherwise, the <EM>terminfo</EM> library  assumes  that  function
+       keys always transmit.
 
        If a key code corresponds to a graphical or control character, <EM>terminfo</EM>
        generally defines no function key for it.  This rule applies to keycaps
-       engraved with symbols (letters, numerals,  and  punctuation),  and  the
-       Escape, Tab, and Enter keys.  The backspace key is an exception, due to
-       vendor conflict over <EM>which</EM> control code it should transmit.
+       engraved  with  symbols  (letters,  numerals, and punctuation), and the
+       Escape, Tab, and Enter  or  Return  keys.   The  backspace  key  is  an
+       exception,  due  to  vendor  conflict over <EM>which</EM> control code it should
+       transmit.
 
-       Terminal  type  descriptions  of keyboard layouts influenced by the DEC
-       LK-201 (1983) and IBM Model M (1985) -- including the vast majority  in
-       common  use since the 1990s -- should define the following function key
+       Terminal type descriptions of keyboard layouts influenced  by  the  DEC
+       LK-201  (1983) and IBM Model M (1985) -- including the vast majority in
+       common use since the 1990s -- should define the following function  key
        capabilities.
 
                       <STRONG>String</STRONG> <STRONG>Capability</STRONG> <STRONG>Name</STRONG>   <STRONG>Capability</STRONG> <STRONG>Code</STRONG>
@@ -1838,6 +1849,7 @@
                                       key_f6   kf6
                                       key_f7   kf7
                                       key_f8   kf8
+                                      key_f9   kf9
                                      key_f10   kf10
                                      key_f11   kf11
                                      key_f12   kf12
@@ -1848,16 +1860,22 @@
                                       key_c1   kc1
                                       key_c3   kc3
 
-       The keys in the final group above correspond to  those  on  a  nine-key
-       directional  keypad  that are not orthogonal arrow keys; see subsection
+       The  keys  in  the  final group above correspond to those on a nine-key
+       directional keypad that are not orthogonal arrow keys;  see  subsection
        "Key Codes" of <STRONG><A HREF="curs_getch.3x.html">getch(3x)</A></STRONG>.
 
-       Other Model M keys, such as  Caps  Lock,  Print  Screen,  Scroll  Lock,
-       Pause/Break,  and  Num  Lock,  and  later  innovations  like  "Windows"
-       modifiers,  Menu,  and  media  control  keys  (Play,  Eject)  are   not
-       necessarily  exposed  to the operating system's terminal driver, or may
-       be intercepted by the graphical  windowing  environment  and  not  made
-       visible to the terminal emulator.
+       Other  Model  M  keys,  such  as  Caps Lock, Print Screen, Scroll Lock,
+       Pause/Break, Num Lock, and later innovations like "Windows"  modifiers,
+       Menu,  and media control keys (Play, Eject) are not necessarily exposed
+       to the operating system's terminal driver, or may be intercepted by the
+       graphical windowing environment and not made visible  to  the  terminal
+       emulator.
+
+       In  <EM>terminfo</EM>,  any  capability code starting with "k" is of string type
+       and should be defined  as  the  character  sequence  transmitted  by  a
+       corresponding  key on the terminal.  There is one exception: <STRONG>km</STRONG> encodes
+       a Boolean capability described in subsection "Meta Mode and  Meta  Key"
+       above.
 
        Historical  or  unusual  terminal  types  may  have  function keys with
        engravings unlike those of the LK-201 and Model M.
@@ -1882,63 +1900,75 @@
        though  a  host-side capability exists for putting the terminal in that
        mode; recall subsection "Insert/Delete Character" above.
 
-       Strings to program function keys can be given as <STRONG>pfkey</STRONG>, <STRONG>pfloc</STRONG>, and <STRONG>pfx</STRONG>.
-       A string to program screen labels should be specified as <STRONG>pln</STRONG>.  Each  of
-       these  strings takes two parameters: the function key number to program
-       (from 0 to 10) and the string to program it with.  Function key numbers
-       out of this range may program undefined keys in  a  terminal  dependent
-       manner.   The  difference between the capabilities is that <STRONG>pfkey</STRONG> causes
-       pressing the given key to be the same as  the  user  typing  the  given
-       string;  <STRONG>pfloc</STRONG>  causes  the  string  to  be executed by the terminal in
-       local; and <STRONG>pfx</STRONG> causes the string to be transmitted to the computer.
 
-       The capabilities <STRONG>nlab</STRONG>, <STRONG>lw</STRONG> and <STRONG>lh</STRONG>  define  the  number  of  programmable
-       screen  labels  and  their  width and height.  If there are commands to
-       turn the labels on and off, give  them  in  <STRONG>smln</STRONG>  and  <STRONG>rmln</STRONG>.   <STRONG>smln</STRONG>  is
-       normally  output  after one or more pln sequences to make sure that the
+</PRE><H3><a name="h3-Host-Programmable-Function-Keys">Host-Programmable Function Keys</a></H3><PRE>
+       Some terminals possess programmable function keys,  typically  engraved
+       with  "F" or "PF" and then a number.  For these, the terminal maintains
+       user-definable character sequences in its own storage rather  than  the
+       host's.  Because <EM>curses</EM> employs a broader definition of "function key",
+       we  term  the  programmable  subset  "F-keys",  irrespective  of  their
+       engravings.  Exercise this feature by  specifying  string  capabilities
+       <STRONG>pkey_key</STRONG>  (<STRONG>pfkey</STRONG>),  <STRONG>pkey_local</STRONG> (<STRONG>pfloc</STRONG>), and/or <STRONG>pkey_xmit</STRONG> (<STRONG>pfx</STRONG>), each of
+       which populates the storage for a specified function key.  What happens
+       when the F-key is pressed depends on the capability used to program it:
+       <STRONG>pfkey</STRONG> simulates typing of the key  stroke  sequence  by  the  operator,
+       <STRONG>pfloc</STRONG>  directs  the terminal to interpret the sequence locally, and <STRONG>pfx</STRONG>
+       transmits the sequence to the host.
+
+       A portion of the terminal display not otherwise  addressable  may  bear
+       configurable  labels  corresponding  to  the keyboard's F-keys, whether
+       programmable or not.  The string capability <STRONG>plab_norm</STRONG> (<STRONG>pln</STRONG>) assigns  to
+       the  function key labeled by its first parameter the character sequence
+       in the second.  Function key numbers out  of  this  range  may  program
+       undefined keys in a terminal dependent manner.
+
+       The  capabilities  <STRONG>nlab</STRONG>,  <STRONG>lw</STRONG>  and  <STRONG>lh</STRONG> define the number of programmable
+       screen labels and their width and height.  If  there  are  commands  to
+       turn  the  labels  on  and  off,  give  them in <STRONG>smln</STRONG> and <STRONG>rmln</STRONG>.  <STRONG>smln</STRONG> is
+       normally output after one or more pln sequences to make sure  that  the
        change becomes visible.
 
 
 </PRE><H3><a name="h3-Tabs-and-Initialization">Tabs and Initialization</a></H3><PRE>
        A few capabilities are used only to manage tab stops.
 
-       <STRONG>o</STRONG>   If the terminal has hardware tabs, specify the  character  sequence
-           that  advances  to  the  next tab stop as the value of the <STRONG>tab</STRONG> (<STRONG>ht</STRONG>)
+       <STRONG>o</STRONG>   If  the  terminal has hardware tabs, specify the character sequence
+           that advances to the next tab stop as the value  of  the  <STRONG>tab</STRONG>  (<STRONG>ht</STRONG>)
            string capability (usually Control+I).
 
-       <STRONG>o</STRONG>   Specify a character sequence that retreats (moves leftward) to  the
-           preceding  tab  stop  as  the  value  of  the <STRONG>back_tab</STRONG> (<STRONG>cbt</STRONG>) string
+       <STRONG>o</STRONG>   Specify  a character sequence that retreats (moves leftward) to the
+           preceding tab stop as  the  value  of  the  <STRONG>back_tab</STRONG>  (<STRONG>cbt</STRONG>)  string
            capability.
 
-           By convention, if the terminal modes are configured such that  tabs
-           are  expanded by the host rather than terminal, applications should
+           By  convention, if the terminal modes are configured such that tabs
+           are expanded by the host rather than terminal, applications  should
            not employ the <STRONG>tab</STRONG> (<STRONG>ht</STRONG>) or <STRONG>back_tab</STRONG> (<STRONG>cbt</STRONG>) capabilities even if they
-           are present, since the user may not have  the  tab  stops  properly
+           are  present,  since  the  user may not have the tab stops properly
            set.
 
-       <STRONG>o</STRONG>   If  the  terminal  has  hardware  tab stops that are set at every <EM>n</EM>
-           character cells when the terminal is powered up, specify <EM>n</EM>  as  the
+       <STRONG>o</STRONG>   If the terminal has hardware tab stops that  are  set  at  every  <EM>n</EM>
+           character  cells  when the terminal is powered up, specify <EM>n</EM> as the
            value of the numeric capability <STRONG>init_tabs</STRONG> (<STRONG>it</STRONG>).
 
-           The  <STRONG>tset</STRONG>  and  "<STRONG>tput</STRONG>  <STRONG>init</STRONG>" commands interpret the presence of the
-           <STRONG>init_tabs</STRONG>  (<STRONG>it</STRONG>)  capability  as  implying  that  the  terminal   is
+           The <STRONG>tset</STRONG> and "<STRONG>tput</STRONG> <STRONG>init</STRONG>" commands interpret  the  presence  of  the
+           <STRONG>init_tabs</STRONG>   (<STRONG>it</STRONG>)  capability  as  implying  that  the  terminal  is
            responsible for tab stop expansion as well as an instruction to set
            the tab stops to its value.  If the terminal has tab stops that can
-           be  saved in non-volatile memory, its <EM>terminfo</EM> type description can
+           be saved in non-volatile memory, its <EM>terminfo</EM> type description  can
            assume that they are properly set.
 
        Other capabilities include
 
        <STRONG>o</STRONG>   <STRONG>is1</STRONG>, <STRONG>is2</STRONG>, and <STRONG>is3</STRONG>, initialization strings for the terminal,
 
-       <STRONG>o</STRONG>   <STRONG>iprog</STRONG>, the path name of a program  to  be  run  to  initialize  the
+       <STRONG>o</STRONG>   <STRONG>iprog</STRONG>,  the  path  name  of  a  program to be run to initialize the
            terminal,
 
        <STRONG>o</STRONG>   and <STRONG>if</STRONG>, the name of a file containing long initialization strings.
 
-       These  strings  are  expected to set the terminal into modes consistent
-       with the rest of the terminfo description.  They are normally  sent  to
-       the  terminal,  by  the  <EM>init</EM> option of the <STRONG>tput</STRONG> program, each time the
+       These strings are expected to set the terminal  into  modes  consistent
+       with  the  rest of the terminfo description.  They are normally sent to
+       the terminal, by the <EM>init</EM> option of the <STRONG>tput</STRONG>  program,  each  time  the
        user logs in.  They will be printed in the following order:
 
               run the program
@@ -1962,34 +1992,34 @@
               and finally output
                      <STRONG>is3</STRONG>.
 
-       Most initialization is done with <STRONG>is2</STRONG>.  Special terminal  modes  can  be
-       set  up  without duplicating strings by putting the common sequences in
+       Most  initialization  is  done with <STRONG>is2</STRONG>.  Special terminal modes can be
+       set up without duplicating strings by putting the common  sequences  in
        <STRONG>is2</STRONG> and special cases in <STRONG>is1</STRONG> and <STRONG>is3</STRONG>.
 
-       A set of sequences that does a harder  reset  from  a  totally  unknown
+       A  set  of  sequences  that  does a harder reset from a totally unknown
        state can be given as <STRONG>rs1</STRONG>, <STRONG>rs2</STRONG>, <STRONG>rf</STRONG> and <STRONG>rs3</STRONG>, analogous to <STRONG>is1</STRONG> <STRONG>,</STRONG> <STRONG>is2</STRONG> <STRONG>,</STRONG> <STRONG>if</STRONG>
-       and  <STRONG>is3</STRONG>  respectively.   These  strings  are output by <EM>reset</EM> option of
-       <STRONG>tput</STRONG>, or by the <STRONG>reset</STRONG> program (an alias of <STRONG>tset</STRONG>), which  is  used  when
+       and <STRONG>is3</STRONG> respectively.  These strings are  output  by  <EM>reset</EM>  option  of
+       <STRONG>tput</STRONG>,  or  by  the <STRONG>reset</STRONG> program (an alias of <STRONG>tset</STRONG>), which is used when
        the terminal gets into a wedged state.  Commands are normally placed in
        <STRONG>rs1</STRONG>, <STRONG>rs2</STRONG> <STRONG>rs3</STRONG> and <STRONG>rf</STRONG> only if they produce annoying effects on the screen
        and are not necessary when logging in.  For example, the command to set
-       the  vt100  into  80-column  mode would normally be part of <STRONG>is2</STRONG>, but it
-       causes an annoying glitch of the screen  and  is  not  normally  needed
+       the vt100 into 80-column mode would normally be part  of  <STRONG>is2</STRONG>,  but  it
+       causes  an  annoying  glitch  of  the screen and is not normally needed
        since the terminal is usually already in 80-column mode.
 
-       The  <STRONG>reset</STRONG>  program  writes  strings including <STRONG>iprog</STRONG>, etc., in the same
-       order as the <EM>init</EM> program, using <STRONG>rs1</STRONG>, etc., instead of  <STRONG>is1</STRONG>,  etc.   If
-       any  of  <STRONG>rs1</STRONG>, <STRONG>rs2</STRONG>, <STRONG>rs3</STRONG>, or <STRONG>rf</STRONG> reset capability strings are missing, the
-       <STRONG>reset</STRONG>  program  falls  back  upon  the   corresponding   initialization
+       The <STRONG>reset</STRONG> program writes strings including <STRONG>iprog</STRONG>,  etc.,  in  the  same
+       order  as  the  <EM>init</EM> program, using <STRONG>rs1</STRONG>, etc., instead of <STRONG>is1</STRONG>, etc.  If
+       any of <STRONG>rs1</STRONG>, <STRONG>rs2</STRONG>, <STRONG>rs3</STRONG>, or <STRONG>rf</STRONG> reset capability strings are  missing,  the
+       <STRONG>reset</STRONG>   program   falls  back  upon  the  corresponding  initialization
        capability string.
 
-       If  there are commands to set and clear tab stops, they can be given as
+       If there are commands to set and clear tab stops, they can be given  as
        <STRONG>tbc</STRONG> (clear all tab stops) and <STRONG>hts</STRONG> (set a tab stop in the current column
-       of every line).  If a more complex sequence is needed to set  the  tabs
+       of  every  line).  If a more complex sequence is needed to set the tabs
        than can be described by this, the sequence can be placed in <STRONG>is2</STRONG> or <STRONG>if</STRONG>.
 
-       The  <STRONG>tput</STRONG>  <STRONG>reset</STRONG>  command uses the same capability strings as the <STRONG>reset</STRONG>
-       command, although the two programs (<STRONG>tput</STRONG> and <STRONG>reset</STRONG>)  provide  different
+       The <STRONG>tput</STRONG> <STRONG>reset</STRONG> command uses the same capability strings  as  the  <STRONG>reset</STRONG>
+       command,  although  the two programs (<STRONG>tput</STRONG> and <STRONG>reset</STRONG>) provide different
        command-line options.
 
        In  practice,  these  terminfo  capabilities  are  not  often  used  in
@@ -1998,78 +2028,78 @@
        <STRONG>o</STRONG>   Almost all hardware terminals (at least those which supported tabs)
            initialized those to every <EM>eight</EM> columns:
 
-           The only exception was the AT&amp;T 2300  series,  which  set  tabs  to
+           The  only  exception  was  the  AT&amp;T 2300 series, which set tabs to
            every <EM>five</EM> columns.
 
-       <STRONG>o</STRONG>   In  particular,  developers  of  the  hardware  terminals which are
-           commonly used as models  for  modern  terminal  emulators  provided
+       <STRONG>o</STRONG>   In particular, developers  of  the  hardware  terminals  which  are
+           commonly  used  as  models  for  modern terminal emulators provided
            documentation demonstrating that <EM>eight</EM> columns were the standard.
 
        <STRONG>o</STRONG>   Because of this, the terminal initialization programs <STRONG>tput</STRONG> and <STRONG>tset</STRONG>
-           use   the  <STRONG>tbc</STRONG>  (<STRONG>clear_all_tabs</STRONG>)  and  <STRONG>hts</STRONG>  (<STRONG>set_tab</STRONG>)  capabilities
-           directly only when the <STRONG>it</STRONG> (<STRONG>init_tabs</STRONG>) capability is set to a  value
+           use  the  <STRONG>tbc</STRONG>  (<STRONG>clear_all_tabs</STRONG>)  and  <STRONG>hts</STRONG>  (<STRONG>set_tab</STRONG>)   capabilities
+           directly  only when the <STRONG>it</STRONG> (<STRONG>init_tabs</STRONG>) capability is set to a value
            other than <EM>eight</EM>.
 
 
 </PRE><H3><a name="h3-Delays-and-Padding">Delays and Padding</a></H3><PRE>
-       Many  older  and slower terminals do not support either XON/XOFF or DTR
-       handshaking, including hard copy terminals and some very  archaic  CRTs
-       (including,  for  example,  DEC  VT100s).   These  may  require padding
+       Many older and slower terminals do not support either XON/XOFF  or  DTR
+       handshaking,  including  hard copy terminals and some very archaic CRTs
+       (including, for  example,  DEC  VT100s).   These  may  require  padding
        characters after certain cursor motions and screen changes.
 
        If the terminal uses xon/xoff handshaking for flow control (that is, it
-       automatically emits ^S back to the host  when  its  input  buffers  are
-       close  to  full),  set <STRONG>xon</STRONG>.  This capability suppresses the emission of
-       padding.  You  can  also  set  it  for  memory-mapped  console  devices
+       automatically  emits  ^S  back  to  the host when its input buffers are
+       close to full), set <STRONG>xon</STRONG>.  This capability suppresses  the  emission  of
+       padding.   You  can  also  set  it  for  memory-mapped  console devices
        effectively that do not have a speed limit.  Padding information should
-       still  be  included  so  that  routines can make better decisions about
+       still be included so that routines  can  make  better  decisions  about
        relative costs, but actual pad characters will not be transmitted.
 
        If <STRONG>pb</STRONG> (padding baud rate) is given, padding is suppressed at baud rates
-       below the value of <STRONG>pb</STRONG>.  If the entry has no  padding  baud  rate,  then
+       below  the  value  of  <STRONG>pb</STRONG>.  If the entry has no padding baud rate, then
        whether padding is emitted or not is completely controlled by <STRONG>xon</STRONG>.
 
-       If  the  terminal requires other than a null (zero) character as a pad,
-       then this can be given as <STRONG>pad</STRONG>.  Only the first  character  of  the  <STRONG>pad</STRONG>
+       If the terminal requires other than a null (zero) character as  a  pad,
+       then  this  can  be  given as <STRONG>pad</STRONG>.  Only the first character of the <STRONG>pad</STRONG>
        string is used.
 
 
 </PRE><H3><a name="h3-Status-Lines">Status Lines</a></H3><PRE>
-       Some  terminals  have an extra "status line" which is not normally used
+       Some terminals have an extra "status line" which is not  normally  used
        by software (and thus not counted in the terminal's <STRONG>lines</STRONG> capability).
 
-       The simplest case is a status line which is cursor-addressable but  not
+       The  simplest case is a status line which is cursor-addressable but not
        part of the main scrolling region on the screen; the Heathkit H19 has a
-       status  line  of  this  kind,  as  would a 24-line VT100 with a 23-line
+       status line of this kind, as would  a  24-line  VT100  with  a  23-line
        scrolling region set up on initialization.  This situation is indicated
        by the <STRONG>hs</STRONG> capability.
 
-       Some terminals with status lines need special sequences to  access  the
-       status  line.  These may be expressed as a string with single parameter
-       <STRONG>tsl</STRONG> which takes the cursor to a given zero-origin column on the  status
-       line.   The  capability  <STRONG>fsl</STRONG>  must  return  to  the  main-screen cursor
+       Some  terminals  with status lines need special sequences to access the
+       status line.  These may be expressed as a string with single  parameter
+       <STRONG>tsl</STRONG>  which takes the cursor to a given zero-origin column on the status
+       line.  The  capability  <STRONG>fsl</STRONG>  must  return  to  the  main-screen  cursor
        positions before the last <STRONG>tsl</STRONG>.  You may need to embed the string values
-       of <STRONG>sc</STRONG> (save  cursor)  and  <STRONG>rc</STRONG>  (restore  cursor)  in  <STRONG>tsl</STRONG>  and  <STRONG>fsl</STRONG>  to
+       of  <STRONG>sc</STRONG>  (save  cursor)  and  <STRONG>rc</STRONG>  (restore  cursor)  in  <STRONG>tsl</STRONG>  and <STRONG>fsl</STRONG> to
        accomplish this.
 
-       The  status  line is normally assumed to be the same width as the width
-       of the terminal.  If this is  untrue,  you  can  specify  it  with  the
+       The status line is normally assumed to be the same width as  the  width
+       of  the  terminal.   If  this  is  untrue,  you can specify it with the
        numeric capability <STRONG>wsl</STRONG>.
 
        A command to erase or blank the status line may be specified as <STRONG>dsl</STRONG>.
 
-       The  Boolean  capability  <STRONG>eslok</STRONG>  specifies that escape sequences, tabs,
+       The Boolean capability <STRONG>eslok</STRONG> specifies  that  escape  sequences,  tabs,
        etc., work ordinarily in the status line.
 
-       The <EM>ncurses</EM> implementation does not yet use any of these  capabilities.
+       The  <EM>ncurses</EM> implementation does not yet use any of these capabilities.
        They are documented here in case they ever become important.
 
 
 </PRE><H3><a name="h3-Line-Graphics">Line Graphics</a></H3><PRE>
-       Many  terminals have alternate character sets useful for forms-drawing.
-       Terminfo and <STRONG>curses</STRONG> have built-in  support  for  most  of  the  drawing
-       characters  supported  by the VT100, with some characters from the AT&amp;T
-       4410v1 added.  This alternate character set may  be  specified  by  the
+       Many terminals have alternate character sets useful for  forms-drawing.
+       Terminfo  and  <STRONG>curses</STRONG>  have  built-in  support  for most of the drawing
+       characters supported by the VT100, with some characters from  the  AT&amp;T
+       4410v1  added.   This  alternate  character set may be specified by the
        <STRONG>acsc</STRONG> capability.
 
                           <STRONG>acsc</STRONG>
@@ -2110,38 +2140,38 @@
 
        A few notes apply to the table itself:
 
-       <STRONG>o</STRONG>   X/Open  Curses  incorrectly  states that the mapping for <EM>lantern</EM> is
-           uppercase "I" although Unix implementations use the  lowercase  "i"
+       <STRONG>o</STRONG>   X/Open Curses incorrectly states that the mapping  for  <EM>lantern</EM>  is
+           uppercase  "I"  although Unix implementations use the lowercase "i"
            mapping.
 
-       <STRONG>o</STRONG>   The  DEC  VT100  implemented graphics using the alternate character
-           set feature, temporarily switching <EM>modes</EM> and sending characters  in
-           the  range  0x60  (96)  to 0x7e (126) (the <STRONG>acsc</STRONG> <STRONG>Value</STRONG> column in the
+       <STRONG>o</STRONG>   The DEC VT100 implemented graphics using  the  alternate  character
+           set  feature, temporarily switching <EM>modes</EM> and sending characters in
+           the range 0x60 (96) to 0x7e (126) (the <STRONG>acsc</STRONG>  <STRONG>Value</STRONG>  column  in  the
            table).
 
        <STRONG>o</STRONG>   The AT&amp;T terminal added graphics characters outside that range.
 
-           Some of the characters within the range do  not  match  the  VT100;
-           presumably  they  were  used in the AT&amp;T terminal: <EM>board</EM> <EM>of</EM> <EM>squares</EM>
-           replaces the VT100 <EM>newline</EM> symbol, while  <EM>lantern</EM>  <EM>symbol</EM>  replaces
+           Some  of  the  characters  within the range do not match the VT100;
+           presumably they were used in the AT&amp;T terminal:  <EM>board</EM>  <EM>of</EM>  <EM>squares</EM>
+           replaces  the  VT100  <EM>newline</EM> symbol, while <EM>lantern</EM> <EM>symbol</EM> replaces
            the VT100 <EM>vertical</EM> <EM>tab</EM> symbol.  The other VT100 symbols for control
-           characters  (<EM>horizontal</EM> <EM>tab</EM>, <EM>carriage</EM> <EM>return</EM> and <EM>line-feed</EM>) are not
+           characters (<EM>horizontal</EM> <EM>tab</EM>, <EM>carriage</EM> <EM>return</EM> and <EM>line-feed</EM>) are  not
            (re)used in curses.
 
-       The best way to define a new device's graphics set is to add  a  column
-       to  a  copy of this table for your terminal, giving the character which
-       (when emitted between <STRONG>smacs</STRONG>/<STRONG>rmacs</STRONG> switches) will  be  rendered  as  the
+       The  best  way to define a new device's graphics set is to add a column
+       to a copy of this table for your terminal, giving the  character  which
+       (when  emitted  between  <STRONG>smacs</STRONG>/<STRONG>rmacs</STRONG>  switches) will be rendered as the
        corresponding graphic.  Then read off the VT100/your terminal character
        pairs right to left in sequence; these become the ACSC string.
 
 
 </PRE><H3><a name="h3-Color-Handling">Color Handling</a></H3><PRE>
-       The  <EM>curses</EM>  library  functions <EM>init</EM><STRONG>_</STRONG><EM>pair</EM> and <EM>init</EM><STRONG>_</STRONG><EM>color</EM> manipulate the
-       color pairs and  color  indices  discussed  in  this  subsection.   See
+       The <EM>curses</EM> library functions <EM>init</EM><STRONG>_</STRONG><EM>pair</EM> and  <EM>init</EM><STRONG>_</STRONG><EM>color</EM>  manipulate  the
+       color  pairs  and  color  indices  discussed  in  this subsection.  See
        <STRONG><A HREF="curs_color.3x.html">curs_color(3x)</A></STRONG> for details on these and related functions.
 
-       Color  support  in  <EM>curses</EM>  requires that the terminal type description
-       support  the  capabilities  <STRONG>max_colors</STRONG>  (<STRONG>colors</STRONG>),  <STRONG>max_pairs</STRONG>   (<STRONG>pairs</STRONG>),
+       Color support in <EM>curses</EM> requires that  the  terminal  type  description
+       support   the  capabilities  <STRONG>max_colors</STRONG>  (<STRONG>colors</STRONG>),  <STRONG>max_pairs</STRONG>  (<STRONG>pairs</STRONG>),
        <STRONG>orig_pair</STRONG> (<STRONG>op</STRONG>), and any of
 
        <STRONG>o</STRONG>   <STRONG>set_foreground</STRONG> (<STRONG>setf</STRONG>) and <STRONG>set_background</STRONG> (<STRONG>setb</STRONG>);
@@ -2150,53 +2180,53 @@
 
        <STRONG>o</STRONG>   <STRONG>set_color_pair</STRONG> (<STRONG>scp</STRONG>).
 
-       Most  color terminals are either "Tektronix-like" or "HP-like" in their
+       Most color terminals are either "Tektronix-like" or "HP-like" in  their
        approach to color management.
 
-       <STRONG>o</STRONG>   <EM>Tektronix-like</EM> terminals define a set  of  <EM>n</EM>  colors  (where  <EM>n</EM>  is
-           usually  8), and can alter character-cell foreground and background
-           colors independently, mixing them into <EM>n</EM>x<EM>n</EM> color pairs.   Terminals
+       <STRONG>o</STRONG>   <EM>Tektronix-like</EM>  terminals  define  a  set  of  <EM>n</EM> colors (where <EM>n</EM> is
+           usually 8), and can alter character-cell foreground and  background
+           colors  independently, mixing them into <EM>n</EM>x<EM>n</EM> color pairs.  Terminals
            conforming to ANSI X3.64/ECMA-48/ISO 6429 are Tektronix-like.
 
-       <STRONG>o</STRONG>   On  <EM>HP-like</EM>  terminals,  the  user  must  set  up  each  color pair
-           separately;  foreground  and  background  are   not   independently
-           alterable.   Up  to  <EM>m</EM>  color  pairs  may  be  configured  from 2x<EM>m</EM>
+       <STRONG>o</STRONG>   On <EM>HP-like</EM>  terminals,  the  user  must  set  up  each  color  pair
+           separately;   foreground   and  background  are  not  independently
+           alterable.  Up  to  <EM>m</EM>  color  pairs  may  be  configured  from  2x<EM>m</EM>
            different colors.
 
-       Some basic color management capabilities are independent of  the  color
-       encoding  method.   The  numeric  capabilities  <STRONG>max_colors</STRONG> (<STRONG>colors</STRONG>) and
+       Some  basic  color management capabilities are independent of the color
+       encoding method.  The  numeric  capabilities  <STRONG>max_colors</STRONG>  (<STRONG>colors</STRONG>)  and
        <STRONG>max_pairs</STRONG> (<STRONG>pairs</STRONG>) specify the maximum numbers of colors and color pairs
        that  the  device  can  display  simultaneously.   The  <STRONG>orig_pair</STRONG>  (<STRONG>op</STRONG>)
-       ("original  pair")  string  capability  selects the terminal's power-up
+       ("original pair") string capability  selects  the  terminal's  power-up
        color pair selection, resetting the foreground and background colors to
-       their defaults.  Some terminal types (including <STRONG>xterm(1)</STRONG>  and  many  PC
-       terminal  emulators)  erase  screen  areas  with the current background
+       their  defaults.   Some  terminal types (including <STRONG>xterm(1)</STRONG> and many PC
+       terminal emulators) erase screen  areas  with  the  current  background
        color rather than the power-up default background; these should declare
        the Boolean capability <STRONG>back_color_erase</STRONG> (<STRONG>bce</STRONG>).
 
-       While <EM>curses</EM>  manages  colors  by  pairing  foreground  and  background
-       colors,  only  some  terminal  types  do  the same.  <EM>terminfo</EM> therefore
+       While  <EM>curses</EM>  manages  colors  by  pairing  foreground  and background
+       colors, only some terminal  types  do  the  same.   <EM>terminfo</EM>  therefore
        exposes distinct capabilities for configuring foreground and background
-       colors, separately and as pairs.   Early  terminals  supported  only  a
+       colors,  separately  and  as  pairs.   Early terminals supported only a
        limited set of colors (if at all), and diverged in how they encoded RGB
        color channels.
 
-       <STRONG>o</STRONG>   To   change  the  current  foreground  or  background  color  on  a
+       <STRONG>o</STRONG>   To  change  the  current  foreground  or  background  color  on   a
            Tektronix-type   terminal,   use   <STRONG>set_a_foreground</STRONG>   (<STRONG>setaf</STRONG>)   and
-           <STRONG>set_a_background</STRONG>  (<STRONG>setab</STRONG>).  The X/Open Curses standard says "If the
-           terminal supports ANSI  escape  sequences  to  set  background  and
+           <STRONG>set_a_background</STRONG> (<STRONG>setab</STRONG>).  The X/Open Curses standard says "If  the
+           terminal  supports  ANSI  escape  sequences  to  set background and
            foreground, they should be coded as <STRONG>setab</STRONG> and <STRONG>setaf</STRONG>, respectively."
 
-       <STRONG>o</STRONG>   If  the  terminal supports other escape sequences to set background
-           and  foreground,  encode  them  using  <STRONG>set_background</STRONG>  (<STRONG>setb</STRONG>)   and
+       <STRONG>o</STRONG>   If the terminal supports other escape sequences to  set  background
+           and   foreground,  encode  them  using  <STRONG>set_background</STRONG>  (<STRONG>setb</STRONG>)  and
            <STRONG>set_foreground</STRONG>   (<STRONG>setf</STRONG>),   respectively.    The   <STRONG><A HREF="curs_terminfo.3x.html">vidputs(3x)</A></STRONG>   and
-           <STRONG><A HREF="curs_refresh.3x.html">refresh(3x)</A></STRONG> functions prefer the <STRONG>setaf</STRONG> and  <STRONG>setab</STRONG>  capabilities  if
+           <STRONG><A HREF="curs_refresh.3x.html">refresh(3x)</A></STRONG>  functions  prefer  the <STRONG>setaf</STRONG> and <STRONG>setab</STRONG> capabilities if
            they are defined.
 
-       All  of the foregoing capabilities take a single numeric argument each.
+       All of the foregoing capabilities take a single numeric argument  each.
        Argument values 0-7 of <STRONG>setaf</STRONG> and <STRONG>setab</STRONG> are portably defined as follows.
-       (The middle column is the symbolic "#define"  available  in  <EM>curses.h</EM>.)
-       The  terminal  is  free  to  map  these as it likes, but the RGB values
+       (The  middle  column  is the symbolic "#define" available in <EM>curses.h</EM>.)
+       The terminal is free to map these as  it  likes,  but  the  RGB  values
        indicate their usual color channel assignments.
 
                     <STRONG>Color</STRONG>      <STRONG>#define</STRONG>       <STRONG>Value</STRONG>        <STRONG>RGB</STRONG>
@@ -2210,7 +2240,7 @@
                    cyan      <STRONG>COLOR_CYAN</STRONG>        6     0,   max, max
                    white     <STRONG>COLOR_WHITE</STRONG>       7     max, max, max
 
-       The argument values of <STRONG>setf</STRONG>  and  <STRONG>setb</STRONG>  historically  correspond  to  a
+       The  argument  values  of  <STRONG>setf</STRONG>  and  <STRONG>setb</STRONG> historically correspond to a
        different mapping, as follows.
 
                     <STRONG>Color</STRONG>      <STRONG>#define</STRONG>       <STRONG>Value</STRONG>        <STRONG>RGB</STRONG>
@@ -2224,42 +2254,42 @@
                    yellow    <STRONG>COLOR_YELLOW</STRONG>      6     max, max, 0
                    white     <STRONG>COLOR_WHITE</STRONG>       7     max, max, max
 
-       It  is  important  to  not  confuse the two sets of color capabilities:
+       It is important to not confuse the  two  sets  of  color  capabilities:
        otherwise red/blue will be interchanged on the display.
 
-       On an HP-like terminal, use <STRONG>set_color_pair</STRONG>  (<STRONG>scp</STRONG>)  with  a  color  pair
+       On  an  HP-like  terminal,  use  <STRONG>set_color_pair</STRONG> (<STRONG>scp</STRONG>) with a color pair
        number parameter to set the current color pair.
 
-       Define  <STRONG>orig_pair</STRONG> (<STRONG>op</STRONG>) as appropriate for the terminal type, even if it
+       Define <STRONG>orig_pair</STRONG> (<STRONG>op</STRONG>) as appropriate for the terminal type, even if  it
        uses a Tektronix- rather than an HP-like color model.
 
        Some terminals allow color indices to be remapped.
 
        <STRONG>o</STRONG>   On a Tektronix-like terminal, the <STRONG>can_change_color</STRONG> (<STRONG>ccc</STRONG>) capability
-           indicates that colors can be modified.   In  that  event,  use  the
-           <EM>init</EM><STRONG>_</STRONG><EM>color</EM>  (<STRONG>initc</STRONG>)  string  capability  to  configure a color.  It
-           takes a color number (0 to <STRONG>colors</STRONG> - 1) and  three  more  parameters
-           that  describe  the color.  These three parameters default to being
-           interpreted as RGB (Red,  Green,  Blue)  values.   If  the  Boolean
-           capability  <STRONG>hue_lightness_saturation</STRONG>  (<STRONG>hls</STRONG>)  is  present,  they are
+           indicates  that  colors  can  be  modified.  In that event, use the
+           <EM>init</EM><STRONG>_</STRONG><EM>color</EM> (<STRONG>initc</STRONG>) string capability  to  configure  a  color.   It
+           takes  a  color  number (0 to <STRONG>colors</STRONG> - 1) and three more parameters
+           that describe the color.  These three parameters default  to  being
+           interpreted  as  RGB  (Red,  Green,  Blue)  values.  If the Boolean
+           capability <STRONG>hue_lightness_saturation</STRONG>  (<STRONG>hls</STRONG>)  is  present,  they  are
            instead HLS (Hue, Lightness, Saturation) indices.  The valid ranges
            are terminal-dependent.
 
        <STRONG>o</STRONG>   On an HP-like terminal, <STRONG>initp</STRONG> may provide a capability for changing
            a color pair value.  It takes seven parameters; a color pair number
-           (0 to <STRONG>max_pairs</STRONG> - 1), and two triples describing  first  background
-           and  then foreground colors.  These parameters must be (Red, Green,
+           (0  to  <STRONG>max_pairs</STRONG> - 1), and two triples describing first background
+           and then foreground colors.  These parameters must be (Red,  Green,
            Blue) or (Hue, Lightness, Saturation) depending on <STRONG>hls</STRONG>.
 
-       <STRONG>o</STRONG>   The <STRONG>orig_colors</STRONG> (<STRONG>oc</STRONG>) ("original colors") resets the foreground  and
-           background   colors,   and   any   color   mappings  configured  by
-           <STRONG>initialize_color</STRONG> (<STRONG>initc</STRONG>) and/or <STRONG>initialize_pair</STRONG>  (<STRONG>initp</STRONG>)  to  their
-           default values for the terminal.
+       <STRONG>o</STRONG>   The  <STRONG>orig_colors</STRONG>  (<STRONG>oc</STRONG>) ("original colors") string capability resets
+           the foreground  and  background  colors,  and  any  color  mappings
+           configured   by  <STRONG>initialize_color</STRONG>  (<STRONG>initc</STRONG>)  and/or  <STRONG>initialize_pair</STRONG>
+           (<STRONG>initp</STRONG>) to their default values for the terminal.
 
-       On  some  color terminals, colors collide with highlights, meaning that
-       some highlighting attributes  can't  be  used  with  colors.   You  can
-       register  these  collisions  with  the <STRONG>no_color_video</STRONG> (<STRONG>ncv</STRONG>) capability,
-       which encodes the unavailable attributes as bits in  an  integer.   The
+       On some color terminals, colors collide with highlights,  meaning  that
+       some  highlighting  attributes  can't  be  used  with  colors.  You can
+       register these collisions with  the  <STRONG>no_color_video</STRONG>  (<STRONG>ncv</STRONG>)  capability,
+       which  encodes  the  unavailable attributes as bits in an integer.  The
        correspondence with the attributes understood by <EM>curses</EM> follows.
 
                          <STRONG>Attribute</STRONG>     <STRONG>Bit</STRONG>   <STRONG>Decimal</STRONG>   <STRONG>Set</STRONG> <STRONG>by</STRONG>
@@ -2281,56 +2311,50 @@
                         <STRONG>A_VERTICAL</STRONG>     14     16384    <STRONG>sgr1</STRONG>
                         <STRONG>A_ITALIC</STRONG>       15     32768    <STRONG>sitm</STRONG>
 
-       For  example, on many IBM PC consoles, the underline attribute collides
-       with the foreground color blue and is  not  available  in  color  mode.
+       For example, on many IBM PC consoles, the underline attribute  collides
+       with  the  foreground  color  blue  and is not available in color mode.
        Such devices should assign the <STRONG>ncv</STRONG> capability a value of 2.
 
-       SVr4  <EM>curses</EM>  does  nothing  with  <STRONG>ncv</STRONG>,  but  <EM>ncurses</EM> recognizes it and
+       SVr4 <EM>curses</EM> does nothing  with  <STRONG>ncv</STRONG>,  but  <EM>ncurses</EM>  recognizes  it  and
        optimizes the output in favor of colors.
 
 
 </PRE><H3><a name="h3-Miscellaneous">Miscellaneous</a></H3><PRE>
-       If the terminal requires other than a null (zero) character as  a  pad,
-       then  this  can  be  given as pad.  Only the first character of the pad
+       If  the  terminal requires other than a null (zero) character as a pad,
+       then this can be given as pad.  Only the first  character  of  the  pad
        string is used.  If the terminal does not have a pad character, specify
-       npc.  Note that <EM>ncurses</EM> implements the termcap-compatible <STRONG>PC</STRONG>  variable;
-       though  the  application  may  set this value to something other than a
-       null, <EM>ncurses</EM> will test <STRONG>npc</STRONG> first and use napms if the terminal has  no
+       npc.   Note that <EM>ncurses</EM> implements the termcap-compatible <STRONG>PC</STRONG> variable;
+       though the application may set this value to  something  other  than  a
+       null,  <EM>ncurses</EM> will test <STRONG>npc</STRONG> first and use napms if the terminal has no
        pad character.
 
-       If  the terminal can move up or down half a line, this can be indicated
-       with <STRONG>hu</STRONG> (half-line up) and <STRONG>hd</STRONG>  (half-line  down).   This  is  primarily
-       useful  for  superscripts  and subscripts on hard-copy terminals.  If a
+       If the terminal can move up or down half a line, this can be  indicated
+       with  <STRONG>hu</STRONG>  (half-line  up)  and  <STRONG>hd</STRONG> (half-line down).  This is primarily
+       useful for superscripts and subscripts on hard-copy  terminals.   If  a
        hard-copy terminal can eject to the next page (form feed), give this as
        <STRONG>ff</STRONG> (usually control/L).
 
-       If there is a command to repeat a given character  a  given  number  of
-       times   (to   save  time  transmitting  a  large  number  of  identical
-       characters) this can be indicated with the  parameterized  string  <STRONG>rep</STRONG>.
-       The  first  parameter is the character to be repeated and the second is
+       If  there  is  a  command to repeat a given character a given number of
+       times  (to  save  time  transmitting  a  large  number   of   identical
+       characters)  this  can  be indicated with the parameterized string <STRONG>rep</STRONG>.
+       The first parameter is the character to be repeated and the  second  is
        the number of times to repeat it.  Thus, tparm(repeat_char, 'x', 10) is
        the same as "xxxxxxxxxx".
 
        If the terminal has a settable command character, such as the TEKTRONIX
-       4025, this can be indicated with <STRONG>cmdch</STRONG>.  A prototype command  character
-       is  chosen  which is used in all capabilities.  This character is given
-       in the <STRONG>cmdch</STRONG> capability to identify it.  The  following  convention  is
+       4025,  this can be indicated with <STRONG>cmdch</STRONG>.  A prototype command character
+       is chosen which is used in all capabilities.  This character  is  given
+       in  the  <STRONG>cmdch</STRONG>  capability to identify it.  The following convention is
        supported on some Unix systems: The environment is to be searched for a
-       <STRONG>CC</STRONG>  variable,  and if found, all occurrences of the prototype character
+       <STRONG>CC</STRONG> variable, and if found, all occurrences of the  prototype  character
        are replaced with the character in the environment variable.
 
-       Terminal descriptions that do not represent a specific  kind  of  known
-       terminal,  such  as  <EM>switch</EM>, <EM>dialup</EM>, <EM>patch</EM>, and <EM>network</EM>, should include
-       the <STRONG>gn</STRONG> (generic) capability so that programs can complain that they  do
-       not  know how to talk to the terminal.  (This capability does not apply
-       to <EM>virtual</EM> terminal descriptions for which  the  escape  sequences  are
+       Terminal  descriptions  that  do not represent a specific kind of known
+       terminal, such as <EM>switch</EM>, <EM>dialup</EM>, <EM>patch</EM>, and  <EM>network</EM>,  should  include
+       the  <STRONG>gn</STRONG> (generic) capability so that programs can complain that they do
+       not know how to talk to the terminal.  (This capability does not  apply
+       to  <EM>virtual</EM>  terminal  descriptions  for which the escape sequences are
        known.)
-
-       If the terminal has a "meta key" which acts as a shift key, setting the
-       8th  bit  of any character transmitted, this fact can be indicated with
-       <STRONG>km</STRONG>.  Otherwise, software will assume that the 8th bit is parity and  it
-       will  usually be cleared.  If strings exist to turn this "meta mode" on
-       and off, they can be given as <STRONG>smm</STRONG> and <STRONG>rmm</STRONG>.
 
        If the terminal has more lines of memory than will fit on the screen at
        once, the number of lines of memory can be indicated with <STRONG>lm</STRONG>.  A  value
@@ -2495,7 +2519,9 @@ ncurses 6.6                       2026-10-10                       <STRONG><A HR
 <li><a href="#h3-Insert_Delete-Line-and-Vertical-Motions">Insert/Delete Line and Vertical Motions</a></li>
 <li><a href="#h3-Insert_Delete-Character">Insert/Delete Character</a></li>
 <li><a href="#h3-Highlighting_Underlining_and-Visible-Bells">Highlighting, Underlining, and Visible Bells</a></li>
+<li><a href="#h3-Meta-Mode-and-Meta-Key">Meta Mode and Meta Key</a></li>
 <li><a href="#h3-Keypad-and-Function-Keys">Keypad and Function Keys</a></li>
+<li><a href="#h3-Host-Programmable-Function-Keys">Host-Programmable Function Keys</a></li>
 <li><a href="#h3-Tabs-and-Initialization">Tabs and Initialization</a></li>
 <li><a href="#h3-Delays-and-Padding">Delays and Padding</a></li>
 <li><a href="#h3-Status-Lines">Status Lines</a></li>

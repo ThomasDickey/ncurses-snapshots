@@ -40,10 +40,10 @@
 #define CUR SP_TERMTYPE
 #endif
 
-MODULE_ID("$Id: lib_print.c,v 1.36 2026/05/30 22:10:47 tom Exp $")
+MODULE_ID("$Id: lib_print.c,v 1.37 2026/12/12 22:28:58 tom Exp $")
 
 NCURSES_EXPORT(int)
-NCURSES_SP_NAME(mcprint)(NCURSES_SP_DCLx char *data, int len)
+NCURSES_SP_NAME(mcprint)(NCURSES_SP_DCLx const char *data, int len)
 /* ship binary character data to the printer via mc4/mc5/mc5p */
 {
     int result;
@@ -107,7 +107,7 @@ NCURSES_SP_NAME(mcprint)(NCURSES_SP_DCLx char *data, int len)
 
 #if NCURSES_SP_FUNCS && !USE_TERM_DRIVER
 NCURSES_EXPORT(int)
-mcprint(char *data, int len)
+mcprint(const char *data, int len)
 {
     return NCURSES_SP_NAME(mcprint)(CURRENT_SCREEN, data, len);
 }

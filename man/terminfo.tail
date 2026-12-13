@@ -27,7 +27,7 @@
 .\" authorization.                                                           *
 .\"***************************************************************************
 .\"
-.\" $Id: terminfo.tail,v 1.177 2026/10/10 22:03:45 tom Exp $
+.\" $Id: terminfo.tail,v 1.186 2026/12/13 01:29:11 Branden.Robinson Exp $
 .ps +1
 .SS "User-Defined Capabilities"
 .
@@ -1263,6 +1263,23 @@ If a character overstriking another leaves both characters on the screen,
 specify the capability \fBos\fP.
 If overstrikes are erasable with a blank,
 then this should be indicated by giving \fBeo\fP.
+.SS "Meta Mode and Meta Key"
+If the terminal keyboard has a \*(``meta key\*(''
+that acts as a modifier
+setting the high bit of any byte transmitted by a graphical key
+depressed simultaneously,
+specify the Boolean capability
+.B \%has_meta
+.RB ( km ")."
+A terminal type that accepts character sequences to
+enable and disable the meta key as a modifier is said to possess
+.I "meta mode."
+Specify the character sequences that configure meta mode as
+.B \%meta_on
+.RB ( smm ")"
+and
+.B \%meta_off
+.RB ( rmm ")."
 .SS "Keypad and Function Keys"
 If the terminal type has a keypad
 that transmits key codes to the host when its keys are pressed,
@@ -1273,7 +1290,7 @@ If a terminal's keypad works only in local mode,
 as with the HP 2621's unshifted keypad keys,
 these are not function keys as
 .I \%term\%info
-defines them;
+defines them.
 If the keypad can be configured by the host to transmit or not,
 specify the corresponding sequences
 as
@@ -1284,8 +1301,9 @@ and
 .RB ( rmkx ),
 respectively.
 Otherwise,
+the
 .I \%term\%info
-assumes that function keys always transmit.
+library assumes that function keys always transmit.
 .PP
 If a key code corresponds to a graphical or control character,
 .I \%term\%info
@@ -1298,7 +1316,7 @@ and the
 Escape,
 Tab,
 and
-Enter
+Enter or Return
 keys.
 The backspace key is an exception,
 due to vendor conflict over
@@ -1338,6 +1356,7 @@ key_f5	kf5
 key_f6	kf6
 key_f7	kf7
 key_f8	kf8
+key_f9	kf9
 key_f10	kf10
 key_f11	kf11
 key_f12	kf12
@@ -1359,7 +1378,6 @@ Caps Lock,
 Print Screen,
 Scroll Lock,
 Pause/Break,
-and
 Num Lock,
 and later innovations like
 \*(``Windows\*('' modifiers,
@@ -1371,6 +1389,17 @@ are not necessarily exposed to the operating system's terminal driver,
 or may be intercepted by the graphical windowing environment
 and not made visible to the terminal emulator.
 .\" TODO: Discuss modern Mac keyboards, and maybe Sun keyboards.
+.PP
+In
+.IR \%term\%info ","
+any capability code starting with \*(``k\*(''
+is of string type and should be defined
+as the character sequence
+transmitted by a corresponding key on the terminal.
+There is one exception:
+.B km
+encodes a Boolean capability described in subsection
+\*(``Meta Mode and Meta Key\*('' above.
 .PP
 Historical or unusual terminal types may have function keys
 with engravings unlike those of the LK-201 and Model M.
@@ -1400,25 +1429,48 @@ There is no capability for a key that enters a persistent insert mode,
 though a host-side capability exists
 for putting the terminal in that mode;
 recall subsection \*(``Insert/Delete Character\*('' above.
-.PP
-Strings to program function keys can be given as
-.BR pfkey ,
-.BR pfloc ,
+.SS "Host-Programmable Function Keys"
+Some terminals possess programmable function keys,
+typically engraved with \*(``F\*('' or \*(``PF\*('' and then a number.
+For these,
+the terminal
+maintains user-definable character sequences in its own storage
+rather than the host's.
+Because
+.I curses
+employs a broader definition of \*(``function key\*('',
+we term the programmable subset \*(``F-keys\*('',
+irrespective of their engravings.
+Exercise this feature by specifying string capabilities
+.B \%pkey_key
+.RB ( pfkey "),"
+.B \%pkey_local
+.RB ( pfloc "),"
+and/or
+.B \%pkey_xmit
+.RB ( pfx "),"
+each of which populates the storage for a specified function key.
+What happens when the F-key is pressed
+depends on the capability used to program it:
+.B pfkey
+simulates typing of the key stroke sequence by the operator,
+.B pfloc
+directs the terminal to interpret the sequence locally,
 and
-.BR pfx .
-A string to program screen labels should be specified as \fBpln\fP.
-Each of these strings takes two parameters: the function key number to
-program (from 0 to 10) and the string to program it with.
+.B pfx
+transmits the sequence to the host.
+.PP
+A portion of the terminal display not otherwise addressable
+may bear configurable labels
+corresponding to the keyboard's F-keys,
+whether programmable or not.
+The string capability
+.B \%plab_norm
+.RB ( pln ")"
+assigns to the function key labeled by its first parameter
+the character sequence in the second.
 Function key numbers out of this range may program undefined keys in
 a terminal dependent manner.
-The difference between the capabilities is that
-.B pfkey
-causes pressing the given key to be the same as the user typing the
-given string;
-.B pfloc
-causes the string to be executed by the terminal in local; and
-.B pfx
-causes the string to be transmitted to the computer.
 .PP
 The capabilities \fBnlab\fP, \fBlw\fP and \fBlh\fP
 define the number of programmable
@@ -2030,6 +2082,7 @@ The
 .B \%orig_colors
 .RB \%( oc )
 (\*(``original colors\*('')
+string capability
 resets the foreground and background colors,
 and any color mappings configured by
 .B \%initialize_color
@@ -2153,18 +2206,6 @@ how to talk to the terminal.
 (This capability does not apply to
 .I virtual
 terminal descriptions for which the escape sequences are known.)
-.PP
-If the terminal has a \*(``meta key\*('' which acts as a shift key,
-setting the 8th bit of any character transmitted, this fact can
-be indicated with
-.BR km .
-Otherwise, software will assume that the 8th bit is parity and it
-will usually be cleared.
-If strings exist to turn this \*(``meta mode\*('' on and off, they
-can be given as
-.B smm
-and
-.BR rmm .
 .PP
 If the terminal has more lines of memory than will fit on the screen
 at once, the number of lines of memory can be indicated with

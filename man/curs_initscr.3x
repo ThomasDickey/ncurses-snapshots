@@ -27,8 +27,8 @@
 .\" authorization.                                                           *
 .\"***************************************************************************
 .\"
-.\" $Id: curs_initscr.3x,v 1.116 2026/09/12 17:19:47 tom Exp $
-.TH curs_initscr 3X 2026-09-12 "ncurses @NCURSES_MAJOR@.@NCURSES_MINOR@" "Library calls"
+.\" $Id: curs_initscr.3x,v 1.118 2026/12/13 01:19:13 tom Exp $
+.TH curs_initscr 3X 2026-12-12 "ncurses @NCURSES_MAJOR@.@NCURSES_MINOR@" "Library calls"
 .ie \n(.g \{\
 .ds `` \(lq
 .ds '' \(rq
@@ -112,7 +112,7 @@ causes the first \fB\%refresh\fP(3X) call to clear the screen.
 If errors occur,
 .B \%initscr
 writes an appropriate diagnostic message to the standard error stream
-and exits;
+and calls \fBexit\fP(3);
 otherwise,
 it returns
 .B \%stdscr
@@ -464,7 +464,8 @@ after
 .IR \%endwin "."
 .PP
 .I \%initscr
-in BSD,
+in BSD
+.I curses,
 from its inception (1980) through the Net/2 release (1991) returned
 .I ERR
 cast to a

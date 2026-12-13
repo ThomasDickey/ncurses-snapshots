@@ -49,7 +49,7 @@
 #include <parametrized.h>
 #include <transform.h>
 
-MODULE_ID("$Id: tic.c,v 1.356 2026/11/07 20:48:30 tom Exp $")
+MODULE_ID("$Id: tic.c,v 1.358 2026/12/13 00:27:53 tom Exp $")
 
 #define STDIN_NAME "<stdin>"
 
@@ -135,7 +135,7 @@ cleanup(void)
     }
 }
 
-static void
+static GCC_NORETURN void
 failed(const char *msg)
 {
     perror(msg);
@@ -2318,9 +2318,11 @@ check_1_infotocap(const char *name, NCURSES_CONST char *value, int count)
 #undef myParam
 	break;
     }
-    result = strdup(result);
-    if (result == NULL)
-	failed("check_1_infotocap");
+    if (result != NULL) {
+	result = strdup(result);
+	if (result == NULL)
+	    failed("check_1_infotocap");
+    }
     return result;
 }
 
@@ -2485,7 +2487,11 @@ check_infotocap(TERMTYPE2 *tp, int i, const char *value)
 		char *ti_check = check_1_infotocap(name, ti_value, count);
 		char *tc_check = check_1_infotocap(name, tc_value, count);
 
-		if (strcmp(ti_check, tc_check)) {
+		if (tc_check == NULL) {
+		    _nc_warning("tparm-converson of %s failed", name);
+		} else if (ti_check == NULL) {
+		    _nc_warning("tiparm-converson of %s failed", name);
+		} else if (strcmp(ti_check, tc_check)) {
 		    if (first) {
 			fprintf(stderr, "check_infotocap(%s)\n", name);
 			fprintf(stderr, "...ti '%s'\n", _nc_visbuf2(0, ti_value));

@@ -6,8 +6,8 @@
 # Report bugs and new terminal descriptions to
 #	bug-ncurses@gnu.org
 #
-#	$Revision: 1.1298 $
-#	$Date: 2026/12/05 23:19:10 $
+#	$Revision: 1.1300 $
+#	$Date: 2026/12/13 01:30:15 $
 #
 # The original header is preserved below for reference.  It is noted that there
 # is a "newer" version which differs in some cosmetic details (but actually
@@ -2739,6 +2739,22 @@ vt132|DEC VT132,
 	dch1=\E[P$<7>, dl1=\E[M$<99>, il1=\E[L$<99>, ind=\n$<30>,
 	ip=$<7>, rmir=\E[4h, smir=\E[4l, use=vt100,
 
+# DEC VT220 and up support DECUDK (user-defined keys).  DECUDK (i.e., pfx)
+# takes two parameters, the key and the string.  Translating the key is
+# straightforward (keys 1-5 are not defined on real terminals, though some
+# emulators define these):
+#
+#               if (key < 16) then  value = key;
+#               else if (key < 21) then value = key + 1;
+#               else if (key < 25) then value = key + 2;
+#               else if (key < 27) then value = key + 3;
+#               else if (key < 30) then value = key + 4;
+#               else value = key + 5;
+#
+# The string must be the hexadecimal equivalent, e.g., "5052494E" for "PRINT".
+# There's no provision in terminfo for emitting a string in this format, so the
+# application has to know it.
+
 # This vt220 description maps F5--F9 to the second block of function keys
 # at the top of the keyboard.  The "DO" key is used as F10 to avoid conflict
 # with the key marked (ESC) on the vt220.  See vt220d for an alternate mapping.
@@ -3096,22 +3112,6 @@ vt420|DEC VT420,
 	use=vt100+arrows, use=vt100+pf1-pf4, use=vt100+tabs,
 	use=vt220+cvis, use=vt220+vtedit, use=vt420+lrmm,
 
-# DEC VT220 and up support DECUDK (user-defined keys).  DECUDK (i.e., pfx)
-# takes two parameters, the key and the string.  Translating the key is
-# straightforward (keys 1-5 are not defined on real terminals, though some
-# emulators define these):
-#
-#               if (key < 16) then  value = key;
-#               else if (key < 21) then value = key + 1;
-#               else if (key < 25) then value = key + 2;
-#               else if (key < 27) then value = key + 3;
-#               else if (key < 30) then value = key + 4;
-#               else value = key + 5;
-#
-# The string must be the hexadecimal equivalent, e.g., "5052494E" for "PRINT".
-# There's no provision in terminfo for emitting a string in this format, so the
-# application has to know it.
-#
 vt420pc|DEC VT420 w/PC keyboard,
 	kdch1=^?, kend=\E[4~, kf10=\E[21~, kf11=\E[23~,
 	kf12=\E[24~, kf13=\E[11;2~, kf14=\E[12;2~, kf15=\E[13;2~,
@@ -5271,7 +5271,7 @@ xterm+nofkeys|building block for xterm fkey-variants,
 
 xterm-p370|xterm patch #370,
 	rv=\E\\[>41;[1-6][0-9][0-9];0c,
-	xr=\EP>\\|XTerm\\(([1-9][0-9]+)\\)\E\\\\,
+	xr=\EP>\\|XTerm\\(([1-9][0-9])\\)\E\\\\,
 	use=ecma+index, use=ansi+rep, use=ecma+strikeout,
 	use=xterm+pcfkeys, use=xterm+nofkeys,
 	use=bracketed+paste, use=report+version,
@@ -8216,7 +8216,7 @@ kitty+common|KovId's TTY common properties,
 	    %t;7%;%?%p4%t;5%;%?%p7%t;8%;%?%p5%t;2%;m,
 	sgr0=\E(B\E[m, smacs=\E(0, smam=\E[?7h, smkx=\E[?1h,
 	Ms=\E]52;%p1%s;%p2%s\E\\, Se=\E[0 q, Smulx=\E[4:%p1%dm,
-	rv=\E\\[>1;4[0-9][0-9][0-9];41c,
+	rv=\E\\[>1;4[0-9][0-9][0-9];[0-9]c,
 	xr=\EP>\\|kitty\\([0-9]+\\.[0-9]+\\.[0-9]+\\)\E\\
 	   \\,
 	use=ansi+csr, use=ansi+cup, use=ansi+enq, use=ansi+idc1,
@@ -8336,8 +8336,8 @@ zutty|Zero-cost Unicode Teletype,
 	sgr=%?%p9%t\E(0%e\E(B%;\E[0%?%p6%t;1%;%?%p5%t;2%;%?%p2%t;4%;
 	    %?%p1%p3%|%t;7%;%?%p7%t;8%;m,
 	sgr0=\E(B\E[m, smam=\E[?7h, smkx=\E[?1h\E=, tbc@, E3=\E[3J,
-	rv=\E\\[>64;[0-9]+;[0-9]+c, use=vt220+cvis,
-	use=ansi+rep, use=xterm+pcfkeys, use=bracketed+paste,
+	rv=\E\\[>64;[0-9];[0-9]c, use=vt220+cvis, use=ansi+rep,
+	use=xterm+pcfkeys, use=bracketed+paste,
 	use=xterm+3keys, use=ecma+index, use=vt420+lrmm,
 	use=xterm+sm+1006, use=xterm+keypad,
 	use=ecma+underline, use=ecma+standout, use=ansi+csr,
@@ -8403,7 +8403,7 @@ foot+base|foot base fragment,
 	sgr0=\E(B\E[m, smam=\E[?7h, smkx=\E[?1h\E=,
 	smm=\E[?1036l\E[?1034h, E3=\E[3J, Smulx=\E[4:%p1%dm,
 	rv=\E\\[>1;[0-9];0c,
-	xr=\EP>\\|foot\\([0-9][.0-9](-.*)?\\)?\E\\\\,
+	xr=\EP>\\|foot\\([0-9][.0-9](-.*)*\\)\E\\\\,
 	use=ecma+underline, use=ecma+standout, use=att610+cvis,
 	use=ansi+csr, use=ansi+cup, use=ansi+enq, use=ansi+local,
 	use=ansi+idc, use=ansi+idl, use=ansi+rca2, use=ansi+rep,
@@ -8491,7 +8491,7 @@ domterm|DomTerm web client,
 	sgr=%?%p9%t\E(0%e\E(B%;\E[0%?%p6%t;1%;%?%p2%t;4%;%?%p1%p3%|
 	    %t;7%;m,
 	sitm@, smkx=\E[?1h, rv=\E\\[>990;[0-9];0c,
-	xr=\EP>\\|DomTerm\\([0-9][.0-9]\\)?\E\\\\,
+	xr=\EP>\\|DomTerm\\([0-9][.0-9]\\)\E\\\\,
 	use=bracketed+paste, use=linux+kbs, use=xterm+256setaf,
 	use=ecma+index, use=report+da2, use=report+version,
 	use=xterm+focus, use=xterm+sm+1006, use=xterm+pcfkeys,
@@ -8555,15 +8555,17 @@ pangoterm|terminal using libvterm,
 	sgr=%?%p9%t\E(0%e\E(B%;\E[0%?%p6%t;1%;%?%p2%t;4%;%?%p1%p3%|
 	    %t;7%;m,
 	sgr0=\E(B\E[m, smam=\E[?7h, smkx=\E[?1h,
-	rv=\E\\[>0;100;0c, use=ecma+underline,
-	use=ecma+standout, use=ecma+index, use=ansi+rep,
-	use=ecma+strikeout, use=xterm+pcfkeys,
+	rv=\E\\[>0;100;0c,
+	xr=\EP>\\|libvterm\\(([0-9][.0-9])\\)\E\\\\,
+	use=ecma+underline, use=ecma+standout, use=ecma+index,
+	use=ansi+rep, use=ecma+strikeout, use=xterm+pcfkeys,
 	use=bracketed+paste, use=report+da2, use=vt420+lrmm,
 	use=xterm+focus, use=xterm+sm+1006, use=ecma+italics,
 	use=ansi+csr, use=ansi+cup, use=ansi+enq, use=ansi+idc1,
 	use=ansi+idl, use=ansi+inittabs, use=ansi+local,
 	use=ansi+rca2, use=ansi+sgrbold, use=xterm+alt+title,
 	use=att610+cvis, use=xterm+acs, use=vt100+4bsd,
+	use=report+version,
 
 pangoterm-256color|pangoterm with 256-colors,
 	use=xterm+256setaf, use=pangoterm,
@@ -8919,7 +8921,7 @@ ghostty|Ghostty terminal emulator,
 	smkx=\E[?1h\E=, E3=\E[3J, Ms=\E]52;%p1%s;%p2%s\007,
 	Se=\E[2 q, Smulx=\E[4:%p1%dm, Ss=\E[%p1%d q,
 	rv=\E\\[>[0-9];[0-9];[0-9]c,
-	xr=\EP>\\|ghostty %[0-9.]([[:print:]])*\E\\\\,
+	xr=\EP>\\|ghostty (%[0-9.][[:print:]])*\E\\\\,
 	use=linux+kbs, use=ansi+apparrows, use=ansi+csr,
 	use=ansi+cup, use=ansi+enq, use=ansi+erase, use=ansi+idc,
 	use=ansi+idl, use=ansi+inittabs, use=ansi+local,
@@ -9392,11 +9394,12 @@ tmux|tmux terminal multiplexer,
 	invis=\E[8m,
 	sgr=\E[0%?%p6%t;1%;%?%p2%t;4%;%?%p1%p3%|%t;7%;%?%p4%t;5%;%?
 	    %p5%t;2%;%?%p7%t;8%;m%?%p9%t\016%e\017%;,
-	E3=\E[3J, Smulx=\E[4:%p1%dm, use=ecma+standout,
-	use=ecma+italics, use=ecma+strikeout, use=xterm+edit,
-	use=xterm+pcfkeys, use=xterm+sl, use=xterm+tmux,
-	use=screen-base, use=bracketed+paste,
-	use=report+version, use=xterm+focus,
+	u8=\E[?1;%[;0123456789]c, E3=\E[3J, Smulx=\E[4:%p1%dm,
+	use=ecma+standout, use=ecma+italics,
+	use=ecma+strikeout, use=xterm+edit, use=xterm+pcfkeys,
+	use=xterm+sl, use=xterm+tmux, use=screen-base,
+	use=bracketed+paste, use=report+version,
+	use=xterm+focus,
 
 tmux-256color|tmux with 256 colors,
 	use=xterm+256setaf, use=tmux,
@@ -9443,9 +9446,10 @@ mosh|mobile shell,
 	U8#1,
 	sgr=%?%p9%t\E(0%e\E(B%;\E[0%?%p6%t;1%;%?%p2%t;4%;%?%p1%p3%|
 	    %t;7%;%?%p4%t;5%;%?%p7%t;8%;m,
-	sgr0=\E(B\E[m, use=ansi+enq, use=xterm+meta,
-	use=ecma+italics, use=ecma+index, use=xterm+acs,
-	use=xterm+focus, use=xterm+sm+1006, use=xterm+pcfkeys,
+	sgr0=\E(B\E[m, rv=\E\\[>1;10;0c, use=ansi+enq,
+	use=xterm+meta, use=report+da2, use=ecma+italics,
+	use=ecma+index, use=xterm+acs, use=xterm+focus,
+	use=xterm+sm+1006, use=xterm+pcfkeys,
 	use=xterm-xfree86, use=bracketed+paste,
 
 mosh-256color|mosh using 256-colors,
@@ -28684,5 +28688,8 @@ v3220|LANPAR Vision II model 3220/3221/3222,
 #
 # 2026-12-05
 #	+ add minitel1-l12 entries (patch by Alexandre Montaron).
+#
+# 2026-12-12
+#	+ improve a few rv/xr/u8 strings for tack -TD
 #
 ######## SHANTIH!  SHANTIH!  SHANTIH!

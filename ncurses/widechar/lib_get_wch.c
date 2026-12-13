@@ -1,5 +1,5 @@
 /****************************************************************************
- * Copyright 2020-2024,2025 Thomas E. Dickey                                *
+ * Copyright 2020-2025,2026 Thomas E. Dickey                                *
  * Copyright 2002-2011,2016 Free Software Foundation, Inc.                  *
  *                                                                          *
  * Permission is hereby granted, free of charge, to any person obtaining a  *
@@ -41,7 +41,7 @@
 #include <curses.priv.h>
 #include <ctype.h>
 
-MODULE_ID("$Id: lib_get_wch.c,v 1.28 2025/11/01 20:16:24 tom Exp $")
+MODULE_ID("$Id: lib_get_wch.c,v 1.30 2026/12/13 01:36:57 tom Exp $")
 
 NCURSES_EXPORT(int)
 wget_wch(WINDOW *win, wint_t *result)
@@ -64,10 +64,9 @@ wget_wch(WINDOW *win, wint_t *result)
 
     if (sp != NULL) {
 	size_t count = 0;
+	char buffer[(MB_LEN_MAX * 9) + 1];	/* allow some redundant shifts */
 
 	for (;;) {
-	    char buffer[(MB_LEN_MAX * 9) + 1];	/* allow some redundant shifts */
-
 	    T(("reading %d of %d", (int) count + 1, (int) sizeof(buffer)));
 	    code = _nc_wgetch(win, &value, TRUE EVENTLIST_2nd((_nc_eventlist
 							       *) 0));

@@ -43,7 +43,7 @@
 
 #include <dump_entry.h>
 
-MODULE_ID("$Id: infocmp.c,v 1.185 2026/11/21 16:21:20 tom Exp $")
+MODULE_ID("$Id: infocmp.c,v 1.186 2026/12/12 20:18:07 tom Exp $")
 
 #ifndef ACTUAL_TIC
 #define ACTUAL_TIC "tic"
@@ -1497,8 +1497,12 @@ dump_extended_name(const char *name)
 	}
 	if (!found) {
 	    if (dumped + 2 > length) {
+		char **temp;
 		length += 100;
-		known = realloc(known, length * sizeof(*known));
+		temp = realloc(known, length * sizeof(*known));
+		if (temp == NULL)
+		    failed("realloc");
+		known = temp;
 	    }
 	    printf("\n");
 	    printf("#ifndef %s\n", safe_name("extension_%s", "", name));

@@ -52,7 +52,7 @@
 # endif
 #endif
 
-MODULE_ID("$Id: tinfo_driver.c,v 1.93 2026/10/24 20:35:11 Daniel.Aliev Exp $")
+MODULE_ID("$Id: tinfo_driver.c,v 1.94 2026/12/13 02:16:01 tom Exp $")
 
 /*
  * SCO defines TIOCGSIZE and the corresponding struct.  Other systems (SunOS,
@@ -302,7 +302,7 @@ toggled_colors(int c)
 }
 
 static int
-drv_print(TERMINAL_CONTROL_BLOCK * TCB, char *data, int len)
+drv_print(TERMINAL_CONTROL_BLOCK * TCB, const char *data, int len)
 {
     SCREEN *sp;
 

@@ -35,7 +35,7 @@
  ****************************************************************************/
 
 /*
- * $Id: curses.priv.h,v 1.766 2026/11/21 22:31:43 tom Exp $
+ * $Id: curses.priv.h,v 1.767 2026/12/13 02:12:38 tom Exp $
  *
  *	curses.priv.h
  *
@@ -2510,7 +2510,7 @@ typedef struct term_driver {
     void   (*td_hwlabelOnOff)(struct DriverTCB*, int);
     int    (*td_update)(struct DriverTCB*);
     int    (*td_defaultcolors)(struct DriverTCB*, int, int);
-    int    (*td_print)(struct DriverTCB*, char*, int);
+    int    (*td_print)(struct DriverTCB*, const char*, int);
     int    (*td_getsize)(struct DriverTCB*, int*, int*);
     int    (*td_setsize)(struct DriverTCB*, int, int);
     void   (*td_initacs)(struct DriverTCB*, chtype*, chtype*);
@@ -2712,7 +2712,7 @@ extern NCURSES_EXPORT(bool)     NCURSES_SP_NAME(_nc_reset_colors)(SCREEN*);
 extern NCURSES_EXPORT(char *)   NCURSES_SP_NAME(_nc_printf_string)(SCREEN*, const char *, va_list);
 extern NCURSES_EXPORT(chtype)   NCURSES_SP_NAME(_nc_acs_char)(SCREEN*,int);
 extern NCURSES_EXPORT(int)      NCURSES_SP_NAME(_nc_get_tty_mode)(SCREEN*,TTY*);
-extern NCURSES_EXPORT(int)      NCURSES_SP_NAME(_nc_mcprint)(SCREEN*,char*, int);
+extern NCURSES_EXPORT(int)      NCURSES_SP_NAME(_nc_mcprint)(SCREEN*, const char*, int);
 extern NCURSES_EXPORT(int)      NCURSES_SP_NAME(_nc_msec_cost)(SCREEN*, const char *, int);
 extern NCURSES_EXPORT(int)      NCURSES_SP_NAME(_nc_mvcur)(SCREEN*, int, int, int, int);
 extern NCURSES_EXPORT(int)      NCURSES_SP_NAME(_nc_outch)(SCREEN*, int);

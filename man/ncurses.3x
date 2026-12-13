@@ -28,8 +28,8 @@
 .\" authorization.                                                           *
 .\"***************************************************************************
 .\"
-.\" $Id: ncurses.3x,v 1.302 2026/09/19 21:19:41 tom Exp $
-.TH ncurses 3X 2026-09-19 "ncurses @NCURSES_MAJOR@.@NCURSES_MINOR@" "Library calls"
+.\" $Id: ncurses.3x,v 1.305 2026/12/13 01:18:28 tom Exp $
+.TH ncurses 3X 2026-12-12 "ncurses @NCURSES_MAJOR@.@NCURSES_MINOR@" "Library calls"
 .ie \n(.g \{\
 .ds `` \(lq
 .ds '' \(rq
@@ -56,7 +56,7 @@
 .
 .SH NAME
 \fB\%ncurses\fP \-
-character-cell terminal interface with optimized output
+character-cell video terminal interface with optimized output
 .SH SYNOPSIS
 .nf
 \fB#include <curses.h>
@@ -64,8 +64,8 @@ character-cell terminal interface with optimized output
 .SH DESCRIPTION
 The \*(``new curses\*('' library offers the programmer a
 terminal-independent means of reading keyboard and mouse input and
-writing to character-cell displays with output optimized to minimize
-screen updates.
+writing to character-cell displays that support an addressable cursor.
+The library optimizes its output to minimize screen updates.
 .I \%ncurses
 replaces the
 .I curses
@@ -159,7 +159,7 @@ use the
 option to your compiler or linker.
 A debugging version of the library may be available;
 if so,
-link with it using
+you may link with it using
 .BR \-lncurses_g "."
 (Your system integrator may have installed these libraries such that you
 can use the options
@@ -337,7 +337,7 @@ See \fB\%addch\fP(3X).
 .PP
 .I curses
 is implemented using the operating system's terminal driver;
-key events are received not as scan codes but as byte sequences.
+the library receives key events not as scan codes but as byte sequences.
 The driver reports graphical keycaps
 (alphanumeric and punctuation keys,
 and the space)
@@ -581,7 +581,7 @@ store and retrieve
 .I \%cchar_t
 data.
 .PP
-The wide library API of
+The wide-character API of
 .I \%ncurses
 depends on two data types standardized by ISO C95.
 .TP 9
@@ -685,8 +685,8 @@ or the background character.
 .SS "Function Name Index"
 The following table lists the
 .I curses
-functions provided in the non-wide and wide APIs and the corresponding
-man pages that describe them.
+functions provided in the non-wide- and wide-character APIs
+and the corresponding man pages that describe them.
 Those flagged with \*(``*\*(''
 are
 .IR \%ncurses "-specific,"
@@ -1382,7 +1382,7 @@ to tell
 not to assume anything about the colors,
 use a value of \*(``\-1,\-1\*(''.
 To make the default color scheme green on black on a terminal
-that uses ANSI\ X3.64/ECMA-48/ISO\ 6429 color assignments,
+that uses ECMA-48/ISO\ 6429 color assignments,
 use \*(``2,0\*(''.
 .I \%ncurses
 accepts integral values from \-1 up to the value of the

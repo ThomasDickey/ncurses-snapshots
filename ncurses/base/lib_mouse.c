@@ -84,7 +84,7 @@
 #define CUR SP_TERMTYPE
 #endif
 
-MODULE_ID("$Id: lib_mouse.c,v 1.268 2026/11/21 22:57:15 tom Exp $")
+MODULE_ID("$Id: lib_mouse.c,v 1.269 2026/12/12 19:16:07 tom Exp $")
 
 #include <tic.h>
 
@@ -2125,10 +2125,8 @@ NCURSES_SP_NAME(mouse_test)(NCURSES_SP_DCLx int button, MEVENT * aevent)
     if (aevent == NULL) {
 	;
     } else if (_nc_has_mouse(SP_PARM)) {
-	MEVENT *readp;
-
 	if (SP_PARM->_mouse_read != SP_PARM->_mouse_write) {
-	    readp = EventAt(SP_PARM, SP_PARM->_mouse_read);
+	    const MEVENT *readp = EventAt(SP_PARM, SP_PARM->_mouse_read);
 	    if (ValidEvent(readp) && _nc_is_button(SP_PARM, button, readp)) {
 		TR(TRACE_IEVENT, ("mouse_test: slot %ld event %s",
 				  (long) IndexEV(SP_PARM, readp),

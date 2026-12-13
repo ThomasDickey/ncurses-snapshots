@@ -27,8 +27,8 @@
 .\" authorization.                                                           *
 .\"***************************************************************************
 .\"
-.\" $Id: curs_print.3x,v 1.44 2026/09/19 21:38:50 tom Exp $
-.TH curs_print 3X 2026-09-19 "ncurses @NCURSES_MAJOR@.@NCURSES_MINOR@" "Library calls"
+.\" $Id: curs_print.3x,v 1.46 2026/12/12 22:30:36 tom Exp $
+.TH curs_print 3X 2026-12-12 "ncurses @NCURSES_MAJOR@.@NCURSES_MINOR@" "Library calls"
 .SH NAME
 \fB\%mcprint\fP \-
 write data to printer using \fIterminfo\fR capabilities
@@ -36,7 +36,7 @@ write data to printer using \fIterminfo\fR capabilities
 .nf
 \fB#include <curses.h>
 .PP
-\fBint mcprint(char * \fIdata\fP, int \fIlen\fP);
+\fBint mcprint(const char * \fIdata\fP, int \fIlen\fP);
 .fi
 .SH DESCRIPTION
 .BR \%mcprint ","

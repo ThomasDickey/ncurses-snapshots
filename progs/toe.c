@@ -43,7 +43,7 @@
 #include <hashed_db.h>
 #endif
 
-MODULE_ID("$Id: toe.c,v 1.98 2026/07/25 23:50:19 tom Exp $")
+MODULE_ID("$Id: toe.c,v 1.99 2026/12/12 19:36:18 tom Exp $")
 
 #define isDotname(name) (!strcmp(name, ".") || !strcmp(name, ".."))
 
@@ -512,12 +512,11 @@ typelist(int eargc, char *eargv[],
 			TERMTYPE2 lterm;
 			int used;
 			char *have;
-			char *cn;
 
 			if (_nc_db_have_data(&key, &data, &have, &used)) {
 			    if (_nc_read_termtype(&lterm, have, used) > 0) {
 				/* only visit things once, by primary name */
-				cn = _nc_first_name(lterm.term_names);
+				char *cn = _nc_first_name(lterm.term_names);
 				/* apply the selected hook function */
 				hook(i, eargc, cn, &lterm);
 				_nc_free_termtype2(&lterm);

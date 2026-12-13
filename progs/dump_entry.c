@@ -40,7 +40,7 @@
 #include <termsort.h>		/* this C file is generated */
 #include <parametrized.h>	/* so is this */
 
-MODULE_ID("$Id: dump_entry.c,v 1.207 2026/08/22 10:07:37 tom Exp $")
+MODULE_ID("$Id: dump_entry.c,v 1.208 2026/12/12 20:40:59 tom Exp $")
 
 #define DISCARD(string) string = ABSENT_STRING
 #define PRINTF (void) printf
@@ -1213,15 +1213,21 @@ fmt_entry(TERMTYPE2 *tterm,
 	    bool box_ok = TRUE;
 	    static const char acstrans[] = "lqkxjmwuvtn";
 	    const char *cp;
-	    const char *sp;
 	    char *tp, boxchars[sizeof(acstrans)];
 
 	    tp = boxchars;
 	    for (cp = acstrans; *cp; cp++) {
-		sp = (strchr) (acs_chars, *cp);
-		if (sp)
-		    *tp++ = sp[1];
-		else {
+		const char *sp;
+		bool found = FALSE;
+		for (sp = acs_chars; sp[0] != '\0' && sp[1] != '\0'; sp += 2) {
+		    if (*sp == *cp) {
+			found = TRUE;
+			*tp++ = sp[1];
+			break;
+		    }
+		}
+		if (!found) {
+		    _nc_warning("omit box1 because no match for '%c'", *sp);
 		    box_ok = FALSE;
 		    break;
 		}
@@ -1229,39 +1235,17 @@ fmt_entry(TERMTYPE2 *tterm,
 	    *tp = '\0';
 
 	    if (box_ok) {
-		char *tmp = _nc_tic_expand(boxchars,
-					   isTerminfo(outform),
-					   numbers);
+		const char *tmp = _nc_tic_expand(boxchars,
+						 isTerminfo(outform),
+						 numbers);
 		_nc_STRCPY(buffer, "box1=", sizeof(buffer));
-		while (*tmp != '\0') {
+		if (*tmp != '\0') {
 		    size_t have = strlen(buffer);
 		    size_t next = strlen(tmp);
 		    size_t want = have + next + 1;
-		    size_t last = next;
-		    char save = '\0';
 
-		    /*
-		     * If the expanded string is too long for the buffer,
-		     * chop it off and save the location where we chopped it.
-		     */
-		    if (want >= sizeof(buffer)) {
-			save = tmp[last];
-			tmp[last] = '\0';
-		    }
-		    _nc_STRCAT(buffer, tmp, sizeof(buffer));
-
-		    /*
-		     * If we chopped the buffer, replace the missing piece and
-		     * shift everything to append the remainder.
-		     */
-		    if (save != '\0') {
-			next = 0;
-			tmp[last] = save;
-			while ((tmp[next] = tmp[last + next]) != '\0') {
-			    ++next;
-			}
-		    } else {
-			break;
+		    if (want < sizeof(buffer)) {
+			_nc_STRCAT(buffer, tmp, sizeof(buffer));
 		    }
 		}
 		WRAP_CONCAT;

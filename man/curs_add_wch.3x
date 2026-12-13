@@ -28,8 +28,8 @@
 .\" authorization.                                                           *
 .\"***************************************************************************
 .\"
-.\" $Id: curs_add_wch.3x,v 1.127 2026/08/15 22:15:03 tom Exp $
-.TH curs_add_wch 3X 2026-08-15 "ncurses @NCURSES_MAJOR@.@NCURSES_MINOR@" "Library calls"
+.\" $Id: curs_add_wch.3x,v 1.130 2026/12/13 01:18:28 tom Exp $
+.TH curs_add_wch 3X 2026-12-12 "ncurses @NCURSES_MAJOR@.@NCURSES_MINOR@" "Library calls"
 .ie \n(.g \{\
 .ds `` \(lq
 .ds '' \(rq
@@ -231,8 +231,9 @@ Calling \fB\%win_wch\fP(3X) on the location of a nonprintable character
 does not retrieve the character itself,
 but its \fB\%wunctrl\fP(3X) representation.
 .PP
-Adding spacing characters with \fB\%wadd_wch\fP
-causes it to wrap at the right margin of the window.
+Adding spacing characters with
+.B \%wadd_wch
+causes the cursor to wrap when at the right margin of the window.
 .bP
 If the cursor is not at the bottom of the scrolling region
 and advancement occurs at the right margin,
@@ -274,7 +275,9 @@ capability
 .I \%ncurses
 simply writes the character.
 .bP
-If the terminal possesses the \*(lqauto right margin\*(rq
+If the terminal possesses the
+.B \%auto_right_margin
+.RB ( am )
 capability,
 but also enables it to be configured on and off \(em
 .I \%terminfo
@@ -287,7 +290,8 @@ and
 \(em
 .I \%ncurses
 disables auto right margin temporarily
-when writing a character to lower-right cell of the terminal display.
+when writing a character
+to the bottom right cell of the terminal display.
 .bP
 If the terminal does not permit auto right margin deconfiguration,
 but has an \*(lqinsert mode\*(rq \(em
@@ -430,7 +434,7 @@ WACS_VLINE	U+2502	|	x	vertical line
 .PP
 The
 .I \%ncurses
-wide API also defines symbols for thick lines
+wide-character API also defines symbols for thick lines
 .RB \%( acsc
 \*(``J\*('' through \*(``N\*('',
 \*(``T\*('' through \*(``X\*('',
@@ -567,6 +571,11 @@ or
 .bP
 it is not possible to add a complete character at the cursor position.
 .PP
+The last condition can occur on an attempt to write a
+\*(lqfullwidth\*(rq character
+(one that occupies two character cells)
+to the rightmost cell on a line.
+.PP
 Functions prefixed with \*(``mv\*('' first perform cursor movement and
 fail if the position
 .RI ( y ,
@@ -644,7 +653,7 @@ wide characters.
 The misdefined symbols are the arrows
 and other symbols which are not used for line-drawing.
 .PP
-X/Open Curses does not specify symbols for thick- or double-lines.
+X/Open Curses does not specify symbols for thick or double lines.
 SVr4
 .I curses
 implementations defined their line-drawing symbols
