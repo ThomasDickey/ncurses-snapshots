@@ -43,7 +43,7 @@
 
 #include <dump_entry.h>
 
-MODULE_ID("$Id: infocmp.c,v 1.186 2026/12/12 20:18:07 tom Exp $")
+MODULE_ID("$Id: infocmp.c,v 1.187 2026/12/19 19:05:36 tom Exp $")
 
 #ifndef ACTUAL_TIC
 #define ACTUAL_TIC "tic"
@@ -1332,7 +1332,7 @@ usage(void)
 	,"  -I    use terminfo-names"
 	,"  -K    use termcap-names and BSD syntax"
 	,"  -L    use long names"
-	,"  -R subset (see man page)"
+	,"  -R subset  (see man page)"
 	,"  -T    eliminate size limits (test)"
 	,"  -U    do not post-process entries"
 	,"  -V    print version"
@@ -1353,7 +1353,7 @@ usage(void)
 	,"  -q    brief listing, removes headers"
 	,"  -r    with -C, output in termcap form"
 	,"  -r    with -F, resolve use-references"
-	,"  -s [d|i|l|c] sort fields"
+	,"  -s {d|i|l|c}  sort fields"
 #if NCURSES_XNAMES
 	,"  -t    suppress commented-out capabilities"
 #endif

@@ -1,5 +1,5 @@
 /****************************************************************************
- * Copyright 2018-2020,2024 Thomas E. Dickey                                *
+ * Copyright 2018-2024,2026 Thomas E. Dickey                                *
  * Copyright 2009-2010,2012 Free Software Foundation, Inc.                  *
  *                                                                          *
  * Permission is hereby granted, free of charge, to any person obtaining a  *
@@ -28,7 +28,7 @@
  ****************************************************************************/
 
 /*
- * $Id: linedata.h,v 1.9 2024/12/07 23:00:37 tom Exp $
+ * $Id: linedata.h,v 1.11 2026/12/20 00:58:20 tom Exp $
  *
  * Utility functions for reading a line of text from a file.
  */
@@ -36,8 +36,6 @@
 #define LINEDATA_H_incl 1
 
 #include <test.priv.h>
-
-#define isQUIT(c)     ((c) == QUIT || (c) == ESCAPE)
 
 #define key_RECUR     CTRL('W')
 #define key_NEWLINE   CTRL('N')

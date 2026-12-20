@@ -49,7 +49,7 @@
 #include <parametrized.h>
 #include <transform.h>
 
-MODULE_ID("$Id: tic.c,v 1.358 2026/12/13 00:27:53 tom Exp $")
+MODULE_ID("$Id: tic.c,v 1.359 2026/12/19 19:07:00 tom Exp $")
 
 #define STDIN_NAME "<stdin>"
 
@@ -167,7 +167,7 @@ usage(void)
 	DATA("  -N         disable smart defaults for source translation")
 	DATA("  -o<dir>    set output directory for compiled entry writes")
 	DATA("  -Q[n]      dump compiled description")
-	DATA("  -q    brief listing, removes headers")
+	DATA("  -q         brief listing, removes headers")
 	DATA("  -R<name>   restrict translation to given terminfo/termcap version")
 	DATA("  -r         force resolution of all use entries in source translation")
 	DATA("  -s         print summary statistics")

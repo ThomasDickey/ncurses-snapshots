@@ -40,7 +40,7 @@
 #include <wctype.h>
 #endif
 
-MODULE_ID("$Id: lib_add_wch.c,v 1.24 2026/11/07 15:05:56 tom Exp $")
+MODULE_ID("$Id: lib_add_wch.c,v 1.26 2026/12/20 00:54:36 tom Exp $")
 
 /* clone/adapt lib_addch.c */
 static const cchar_t blankchar = NewChar(BLANK_TEXT);
@@ -181,6 +181,10 @@ wadd_wch_literal(WINDOW *win, cchar_t ch)
     y = win->_cury;
 
     CHECK_POSITION(win, x, y);
+
+    if_WIDEC({
+	_nc_fill_halves(win, y, x);
+    });
 
     ch = render_char(win, ch);
 

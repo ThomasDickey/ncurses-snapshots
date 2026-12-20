@@ -37,7 +37,7 @@
 #include <curses.priv.h>
 #include <ctype.h>
 
-MODULE_ID("$Id: lib_addch.c,v 1.148 2026/11/07 14:13:31 tom Exp $")
+MODULE_ID("$Id: lib_addch.c,v 1.150 2026/12/20 00:53:52 tom Exp $")
 
 static const NCURSES_CH_T blankchar = NewChar(BLANK_TEXT);
 
@@ -99,6 +99,12 @@ _nc_render(WINDOW *win, NCURSES_CH_T ch)
 /* make render_char() visible while still allowing us to inline it below */
 {
     return render_char(win, ch);
+}
+
+NCURSES_EXPORT(NCURSES_CH_T)
+_nc_render_blank(WINDOW *win)
+{
+    return _nc_render(win, blankchar);
 }
 
 /* check if position is legal; if not, return error */
@@ -255,6 +261,32 @@ _nc_build_wch(WINDOW *win, ARG_CH_T ch)
     }
     return len;
 }
+
+/*
+ * Before updating the current cell, check if it was used for a multi-column
+ * character, to ensure that the previous contents are cleared.
+ */
+NCURSES_EXPORT(void)
+_nc_fill_halves(WINDOW *win, int y, int x)
+{
+    NCURSES_CH_T blank = _nc_render_blank(win);
+    NCURSES_CH_T *text = win->_line[y].text;
+    if (isWidecBase(text[x])) {
+	int z = x;
+	text[z++] = blank;
+	while (z <= win->_maxx && isWidecExt(text[z])) {
+	    text[z++] = blank;
+	}
+    } else if (isWidecExt(text[x])) {
+	int z = x;
+	while (z >= 0 && isWidecExt(text[z])) {
+	    text[z--] = blank;
+	}
+	if (z >= 0 && isWidecBase(text[z])) {
+	    text[z] = blank;
+	}
+    }
+}
 #endif /* USE_WIDEC_SUPPORT */
 
 static
@@ -273,29 +305,8 @@ waddch_literal(WINDOW *win, NCURSES_CH_T ch)
 
     CHECK_POSITION(win, x, y);
 
-    /*
-     * Before updating the current cell, check if it was used for a
-     * multi-column character, to ensure that the previous contents are
-     * cleared.
-     */
     if_WIDEC({
-	NCURSES_CH_T blank = render_char(win, blankchar);
-	NCURSES_CH_T *text = win->_line[y].text;
-	if (isWidecBase(text[x])) {
-	    int z = x;
-	    text[z++] = blank;
-	    while (z <= win->_maxx && isWidecExt(text[z])) {
-		text[z++] = blank;
-	    }
-	} else if (isWidecExt(text[x])) {
-	    int z = x;
-	    while (z >= 0 && isWidecExt(text[z])) {
-		text[z--] = blank;
-	    }
-	    if (z >= 0 && isWidecBase(text[z])) {
-		text[z] = blank;
-	    }
-	}
+	_nc_fill_halves(win, y, x);
     });
 
     ch = render_char(win, ch);

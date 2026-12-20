@@ -3,7 +3,7 @@
 Summary: shared libraries for terminal handling
 Name: mingw32-ncurses6
 Version: 6.6
-Release: 20261212
+Release: 20261219
 License: X11 License Distribution Modification Variant
 Group: Development/Libraries
 URL: https://invisible-island.net/ncurses/
@@ -144,8 +144,8 @@ popd
 
 %changelog
 
-* Sat Dec 12 2026 Thomas E. Dickey
-- testing ncurses 6.6-20261212
+* Sat Dec 19 2026 Thomas E. Dickey
+- testing ncurses 6.6-20261219
 
 * Sat Feb 25 2023 Thomas Dickey
 - amend URLs per rpmlint

@@ -1172,6 +1172,7 @@
 ./test/ncurses.c
 ./test/ncurses_tst.hin
 ./test/newdemo.c
+./test/overwide.c
 ./test/package/debian-mingw/compat
 ./test/package/debian-mingw/control
 ./test/package/debian-mingw/copyright

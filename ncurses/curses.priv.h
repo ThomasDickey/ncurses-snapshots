@@ -35,7 +35,7 @@
  ****************************************************************************/
 
 /*
- * $Id: curses.priv.h,v 1.767 2026/12/13 02:12:38 tom Exp $
+ * $Id: curses.priv.h,v 1.769 2026/12/20 00:51:29 tom Exp $
  *
  *	curses.priv.h
  *
@@ -2301,12 +2301,14 @@ extern NCURSES_EXPORT(void) _nc_tgetent_leaks(void);
 
 #if !(defined(USE_TERMLIB) || defined(USE_BUILD_CC))
 extern NCURSES_EXPORT(NCURSES_CH_T) _nc_render (WINDOW *, NCURSES_CH_T);
+extern NCURSES_EXPORT(NCURSES_CH_T) _nc_render_blank (WINDOW *);
 extern NCURSES_EXPORT(int) _nc_waddch_nosync (WINDOW *, const NCURSES_CH_T);
 extern NCURSES_EXPORT(void) _nc_scroll_window (WINDOW *, int const, int const, int const, NCURSES_CH_T);
 #endif
 
 #if USE_WIDEC_SUPPORT
 extern NCURSES_EXPORT(int) _nc_insert_wch(WINDOW *, const cchar_t *);
+extern NCURSES_EXPORT(void) _nc_fill_halves(WINDOW *, int, int);
 #endif
 
 #if USE_WIDEC_SUPPORT && !(defined(USE_TERMLIB) || defined(USE_BUILD_CC))

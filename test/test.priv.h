@@ -30,7 +30,7 @@
 /****************************************************************************
  *  Author: Thomas E. Dickey                    1996-on                     *
  ****************************************************************************/
-/* $Id: test.priv.h,v 1.234 2026/12/06 00:34:15 tom Exp $ */
+/* $Id: test.priv.h,v 1.235 2026/12/19 19:50:17 tom Exp $ */
 
 #ifndef __TEST_PRIV_H
 #define __TEST_PRIV_H 1
@@ -782,6 +782,7 @@ extern int optind;
 
 #define QUIT		CTRL('Q')
 #define ESCAPE		CTRL('[')
+#define isQUIT(c)       ((c) == QUIT || (c) == ESCAPE)
 
 #ifndef KEY_MIN
 #define KEY_MIN 256		/* not defined in Solaris 8 */

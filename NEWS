@@ -26,7 +26,7 @@
 -- sale, use or other dealings in this Software without prior written        --
 -- authorization.                                                            --
 -------------------------------------------------------------------------------
--- $Id: NEWS,v 1.4591 2026/12/13 01:35:12 tom Exp $
+-- $Id: NEWS,v 1.4597 2026/12/20 00:29:02 tom Exp $
 -------------------------------------------------------------------------------
 
 This is a log of changes that ncurses has gone through since Zeyd started
@@ -45,6 +45,15 @@ See the AUTHORS file for the corresponding full names.
 
 Changes through 1.9.9e did not credit all contributions;
 it is not possible to add this information.
+
+20261219
+	+ reuse fix for filling multibyte cells in lib_add_wch.c from 20261107
+	  changes (report by Benno Schulenberg)
+	+ modify wvline() and wvline_set() to use window background when
+	  filling for double cell characters.
+	+ add test/overwide.c (prompted by report by Benno Schulenberg)
+	+ correct manpage hint that infocmp values for "-s" are optional, while
+	  the value is required (adapted from patch by Benno Schulenberg)
 
 20261212
 	+ revise content/formatting/style of man pages (patches by Branden

@@ -57,7 +57,7 @@
 #undef CUR
 #define CUR SP_TERMTYPE
 
-MODULE_ID("$Id: lib_set_term.c,v 1.214 2026/12/12 19:20:12 tom Exp $")
+MODULE_ID("$Id: lib_set_term.c,v 1.215 2026/12/19 15:27:42 tom Exp $")
 
 #if USE_TERM_DRIVER
 #define MaxColors      InfoOf(sp).maxcolors
@@ -141,7 +141,7 @@ delink_screen(SCREEN *sp)
 }
 
 static void
-delwin_ripoffs(const SCREEN *sp, const WINDOW *win)
+delwin_ripoffs(SCREEN *sp, const WINDOW *win)
 {
     if (win != NULL && sp != NULL) {
 	if (safe_ripoff_sp && safe_ripoff_sp != safe_ripoff_stack) {

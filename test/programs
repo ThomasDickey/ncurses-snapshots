@@ -1,6 +1,6 @@
-# $Id: programs,v 1.58 2024/06/29 18:49:58 tom Exp $
+# $Id: programs,v 1.59 2026/12/19 18:55:38 tom Exp $
 ##############################################################################
-# Copyright 2018-2023,2024 Thomas E. Dickey                                  #
+# Copyright 2018-2024,2026 Thomas E. Dickey                                  #
 # Copyright 2006-2016,2017 Free Software Foundation, Inc.                    #
 #                                                                            #
 # Permission is hereby granted, free of charge, to any person obtaining a    #
@@ -82,6 +82,7 @@ move_field	$(LDFLAGS_DEFAULT)	$(LOCAL_LIBS)	move_field edit_field popup_msg
 movewindow	$(LDFLAGS_CURSES)	$(LOCAL_LIBS)	movewindow popup_msg
 ncurses		$(LDFLAGS_DEFAULT)	$(LOCAL_LIBS)	ncurses
 newdemo		$(LDFLAGS_CURSES)	$(LOCAL_LIBS)	newdemo
+overwide	$(LDFLAGS_CURSES)	$(LOCAL_LIBS)	overwide
 padview		$(LDFLAGS_CURSES)	$(LOCAL_LIBS)	padview popup_msg
 pair_content	$(LDFLAGS_CURSES)	$(LOCAL_LIBS)	pair_content
 picsmap		$(LDFLAGS_CURSES)	$(LOCAL_LIBS)	picsmap
